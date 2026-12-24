@@ -1,5 +1,12 @@
 {
   "rules": {
+    "presence": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['online','lastSeen']) && newData.child('online').isBoolean() && newData.child('lastSeen').isNumber()"
+      }
+    },
     "chats": {
       "$chatId": {
         // chatId is uid1__uid2 (sorted). Only exact participants can read/write.
@@ -7,11 +14,22 @@
         ".write": "auth != null && (data.child('members').child(auth.uid).val() === true || $chatId.beginsWith(auth.uid + '__') || $chatId.endsWith('__' + auth.uid))",
         "messages": {
           "$msgId": {
-            ".validate": "newData.hasChildren(['senderUid','text','timestamp']) && newData.child('text').isString() && newData.child('text').val().length <= 2000 && newData.child('senderUid').val() === auth.uid"
+            ".validate": "newData.hasChildren(['senderUid','text','timestamp']) && ((!data.exists() && newData.child('senderUid').val() === auth.uid) || (data.exists() && newData.child('senderUid').val() === data.child('senderUid').val()))",
+            "text": {
+              ".validate": "newData.isString() && newData.val().length <= 2000 && (!data.parent().exists() || data.parent().child('senderUid').val() === auth.uid || newData.val() === data.val())"
+            },
+            "deleted": {
+              ".validate": "newData.isBoolean() && (!data.parent().exists() || data.parent().child('senderUid').val() === auth.uid)"
+            },
+            "reactions": {
+              "$uid": {
+                ".validate": "auth.uid === $uid && (newData.isString() && newData.val().length <= 8)"
+              }
+            }
           }
         },
         "meta": {
-          ".validate": "newData.hasChildren(['lastMessage','lastSender','lastTimestamp']) && newData.child('lastSender').val() === auth.uid"
+          ".validate": "newData.hasChildren(['lastMessage','lastSender','lastTimestamp'])"
         },
         "typing": {
           "$uid": {
