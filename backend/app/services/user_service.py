@@ -50,41 +50,72 @@ async def get_user_profile(uid: str) -> UserProfile | None:
     return _to_profile(uid, snap.to_dict())
 
 
-async def update_user_profile(uid: str, payload: UserUpdate) -> UserProfile:
+async def update_user_profile(uid: str, payload: UserUpdate) -> UserProfile | None:
+    ref = _fs().collection("users").document(uid)
+    snap = ref.get()
+    if not snap.exists:
+        return None
     upd = {}
     if payload.display_name is not None: upd["displayName"] = payload.display_name
     if payload.college is not None:      upd["college"] = payload.college
     if payload.bio is not None:          upd["bio"] = payload.bio
+    if payload.photo_url is not None:
+        # Guard against excessively large base64 strings
+        if len(payload.photo_url) <= 200_000:
+            upd["photoURL"] = payload.photo_url
     if payload.skills_teach is not None: upd["skillsTeach"] = [s.model_dump() for s in payload.skills_teach]
     if payload.skills_learn is not None: upd["skillsLearn"] = payload.skills_learn
     if upd:
         upd["updatedAt"] = SERVER_TIMESTAMP
-        _fs().collection("users").document(uid).update(upd)
-    snap = _fs().collection("users").document(uid).get()
+        ref.update(upd)
+    snap = ref.get()
     return _to_profile(uid, snap.to_dict())
 
 
 async def add_teach_skill(uid: str, skill: dict) -> UserProfile:
-    _fs().collection("users").document(uid).update({"skillsTeach": ArrayUnion([skill])})
+    ref = _fs().collection("users").document(uid)
+    snap = ref.get()
+    existing = (snap.to_dict() or {}).get("skillsTeach", []) if snap.exists else []
+    target_name = skill.get("skill", "").strip().lower()
+    # Replace level if skill already exists (case-insensitive), otherwise append
+    updated = [
+        s for s in existing
+        if (s.get("skill", "") if isinstance(s, dict) else str(s)).strip().lower() != target_name
+    ]
+    updated.append(skill)
+    ref.update({"skillsTeach": updated})
     return await get_user_profile(uid)
 
 
 async def remove_teach_skill(uid: str, skill_name: str) -> UserProfile:
-    snap = _fs().collection("users").document(uid).get()
-    skills = [s for s in snap.to_dict().get("skillsTeach", []) if s.get("skill") != skill_name]
-    _fs().collection("users").document(uid).update({"skillsTeach": skills})
+    ref = _fs().collection("users").document(uid)
+    snap = ref.get()
+    target = skill_name.strip().lower()
+    raw = (snap.to_dict() or {}).get("skillsTeach", []) if snap.exists else []
+    skills = [
+        s for s in raw
+        if (s.get("skill", "") if isinstance(s, dict) else str(s)).strip().lower() != target
+    ]
+    ref.update({"skillsTeach": skills})
     return await get_user_profile(uid)
 
 
 async def add_learn_skill(uid: str, skill: str) -> UserProfile:
-    _fs().collection("users").document(uid).update({"skillsLearn": ArrayUnion([skill])})
+    ref = _fs().collection("users").document(uid)
+    snap = ref.get()
+    existing = (snap.to_dict() or {}).get("skillsLearn", []) if snap.exists else []
+    if skill.strip().lower() not in {str(s).strip().lower() for s in existing}:
+        ref.update({"skillsLearn": ArrayUnion([skill.strip()])})
     return await get_user_profile(uid)
 
 
 async def remove_learn_skill(uid: str, skill: str) -> UserProfile:
-    snap = _fs().collection("users").document(uid).get()
-    skills = [s for s in snap.to_dict().get("skillsLearn", []) if s != skill]
-    _fs().collection("users").document(uid).update({"skillsLearn": skills})
+    ref = _fs().collection("users").document(uid)
+    snap = ref.get()
+    target = skill.strip().lower()
+    raw = (snap.to_dict() or {}).get("skillsLearn", []) if snap.exists else []
+    skills = [s for s in raw if str(s).strip().lower() != target]
+    ref.update({"skillsLearn": skills})
     return await get_user_profile(uid)
 
 

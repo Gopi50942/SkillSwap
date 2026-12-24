@@ -23,11 +23,12 @@ class UserCreate(BaseModel):
 
 
 class UserUpdate(BaseModel):
-    display_name:  Optional[str]             = None
-    college:       Optional[str]             = None
-    bio:           Optional[str]             = None
-    skills_teach:  Optional[list[SkillTeach]]= None
-    skills_learn:  Optional[list[str]]       = None
+    display_name:  Optional[str]              = None
+    college:       Optional[str]              = None
+    bio:           Optional[str]              = None
+    photo_url:     Optional[str]              = None
+    skills_teach:  Optional[list[SkillTeach]] = None
+    skills_learn:  Optional[list[str]]        = None
 
 
 class UserProfile(BaseModel):
@@ -75,6 +76,17 @@ class SuggestedMatch(BaseModel):
     match_pct:      int
 
 
+def _validate_meet_link(v: Optional[str]) -> Optional[str]:
+    if v is None:
+        return None
+    v = v.strip()
+    if not v:
+        return None
+    if not (v.startswith("http://") or v.startswith("https://")):
+        raise ValueError("meet_link must start with http:// or https://")
+    return v
+
+
 class SessionCreate(BaseModel):
     partner_uid: str
     topic:       str
@@ -82,10 +94,27 @@ class SessionCreate(BaseModel):
     duration:    str = "60 minutes"
     meet_link:   Optional[str] = None
 
+    @field_validator("meet_link")
+    @classmethod
+    def check_meet_link(cls, v):
+        return _validate_meet_link(v)
+
 
 class SessionUpdate(BaseModel):
     meet_link: Optional[str] = None
     status:    Optional[str] = None
+
+    @field_validator("meet_link")
+    @classmethod
+    def check_meet_link(cls, v):
+        return _validate_meet_link(v)
+
+    @field_validator("status")
+    @classmethod
+    def check_status(cls, v):
+        if v is not None and v not in {"upcoming", "completed", "cancelled"}:
+            raise ValueError("status must be upcoming, completed, or cancelled")
+        return v
 
 
 class SessionOut(BaseModel):

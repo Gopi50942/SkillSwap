@@ -38,9 +38,13 @@ async def get_leaderboard_by_rating(limit: int = 10) -> list[LeaderboardEntry]:
 
 async def get_community_stats() -> dict:
     snaps = list(_fs().collection("users").stream())
-    total_sessions = sum(s.to_dict().get("sessionsCount",0) for s in snaps)
+    dicts = [s.to_dict() or {} for s in snaps]
+    total_sessions = sum(d.get("sessionsCount", 0) for d in dicts)
+    rated = [d.get("rating", 0.0) for d in dicts if d.get("ratingCount", 0) > 0]
+    avg_rating = round(sum(rated) / len(rated), 2) if rated else 0.0
     return {
-        "total_users":    len(snaps),
-        "total_sessions": total_sessions,
+        "total_users":     len(dicts),
+        "total_sessions":  total_sessions,
         "hours_exchanged": round(total_sessions * 0.85, 1),
+        "avg_rating":      avg_rating,
     }

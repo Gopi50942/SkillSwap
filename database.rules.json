@@ -2,19 +2,21 @@
   "rules": {
     "chats": {
       "$chatId": {
-        // chatId is uid1__uid2 (sorted). Both participants can read/write.
-        ".read":  "auth != null && ($chatId.contains(auth.uid))",
-        ".write": "auth != null && ($chatId.contains(auth.uid))",
+        // chatId is uid1__uid2 (sorted). Only exact participants can read/write.
+        ".read": "auth != null && (data.child('members').child(auth.uid).val() === true || $chatId.beginsWith(auth.uid + '__') || $chatId.endsWith('__' + auth.uid))",
+        ".write": "auth != null && (data.child('members').child(auth.uid).val() === true || $chatId.beginsWith(auth.uid + '__') || $chatId.endsWith('__' + auth.uid))",
         "messages": {
           "$msgId": {
-            ".validate": "newData.hasChildren(['senderUid','text','timestamp'])
-              && newData.child('text').isString()
-              && newData.child('text').val().length <= 2000
-              && newData.child('senderUid').val() === auth.uid"
+            ".validate": "newData.hasChildren(['senderUid','text','timestamp']) && newData.child('text').isString() && newData.child('text').val().length <= 2000 && newData.child('senderUid').val() === auth.uid"
           }
         },
         "meta": {
-          ".validate": "newData.hasChildren(['lastMessage','lastSender','lastTimestamp'])"
+          ".validate": "newData.hasChildren(['lastMessage','lastSender','lastTimestamp']) && newData.child('lastSender').val() === auth.uid"
+        },
+        "typing": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && (root.child('chats').child($chatId).child('members').child(auth.uid).val() === true || $chatId.beginsWith(auth.uid + '__') || $chatId.endsWith('__' + auth.uid))"
+          }
         }
       }
     }

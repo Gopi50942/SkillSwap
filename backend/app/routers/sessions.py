@@ -7,7 +7,10 @@ router = APIRouter(prefix="/sessions", tags=["Sessions"])
 
 @router.post("/", response_model=SessionOut, status_code=201)
 async def create(payload: SessionCreate, user=Depends(get_current_user)):
-    return await session_service.create_session(user["uid"], payload)
+    try:
+        return await session_service.create_session(user["uid"], payload)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
 
 @router.get("/", response_model=list[SessionOut])
 async def list_sessions(user=Depends(get_current_user)):

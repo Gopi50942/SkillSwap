@@ -1,37 +1,65 @@
+import os
 import threading
 import webbrowser
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse, HTMLResponse
 from app.config import get_settings
 from app.firebase import init_firebase
 from app.routers import users, matches, sessions, reviews, chat, leaderboard
 
 settings = get_settings()
 
+# ── Frontend dir ─────────────────────────────────────────────
+FRONTEND_DIR = Path(__file__).parent.parent.parent / "frontend"
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    init_firebase()
+    # Only auto-open browser during local development (never on Render/prod)
+    if settings.app_env == "development" and not os.getenv("RENDER") and not os.getenv("PORT"):
+        def open_browser():
+            import time
+            time.sleep(1)
+            webbrowser.open("http://localhost:8000")
+        threading.Thread(target=open_browser, daemon=True).start()
+    print("\n✅ SkillSwap is running!")
+    yield
+
+
 app = FastAPI(
     title="SkillSwap API",
     description="Peer-to-peer skill exchange — FastAPI + Firebase",
     version="1.0.0",
+    lifespan=lifespan,
 )
+
+# Build CORS origins from settings + known deployed/local origins
+_configured_origins = [
+    o.strip().lstrip(".").rstrip("/")
+    for o in (settings.frontend_origin or "").split(",")
+    if o.strip()
+]
+_allowed_origins = list(dict.fromkeys([
+    *_configured_origins,
+    "https://skill-swap-six-chi.vercel.app",
+    "http://localhost:3000",
+    "http://localhost:5500",
+    "http://localhost:8000",
+]))
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "https://skill-swap-six-chi.vercel.app",
-        "http://localhost:3000",
-        "http://localhost:8000",
-    ],
+    allow_origins=_allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# ── Serve frontend ──────────────────────────────────────────
-FRONTEND_DIR = Path(__file__).parent.parent.parent / "frontend"
 
 @app.get("/", response_class=HTMLResponse)
 async def serve_frontend():
@@ -40,19 +68,21 @@ async def serve_frontend():
         return HTMLResponse(content=index_file.read_text(encoding="utf-8"))
     return HTMLResponse(content="<h2>Frontend not found. Place index.html in the frontend/ folder.</h2>")
 
-# ── Startup ─────────────────────────────────────────────────
-@app.on_event("startup")
-async def startup():
-    init_firebase()
-    # Auto-open browser after 1 second (gives server time to start)
-    def open_browser():
-        import time
-        time.sleep(1)
-        webbrowser.open("http://localhost:8000")
-    threading.Thread(target=open_browser, daemon=True).start()
-    print("\n✅ SkillSwap is running!")
-    print("🌐 Open: http://localhost:8000")
-    print("📖 API Docs: http://localhost:8000/docs\n")
+
+@app.get("/manifest.json")
+async def serve_manifest():
+    f = FRONTEND_DIR / "manifest.json"
+    if f.exists():
+        return FileResponse(f, media_type="application/manifest+json")
+    return HTMLResponse(status_code=404, content="Not found")
+
+
+@app.get("/sw.js")
+async def serve_sw():
+    f = FRONTEND_DIR / "sw.js"
+    if f.exists():
+        return FileResponse(f, media_type="application/javascript")
+    return HTMLResponse(status_code=404, content="Not found")
 
 # ── API Routes ───────────────────────────────────────────────
 app.include_router(users.router,       prefix="/api/v1")

@@ -94,109 +94,9 @@ body.dark{
 html,body{height:100%;overflow:hidden;transition:background var(--transition)}
 body{font-family:var(--font);font-size:13px;line-height:1.5;color:var(--text);
   display:flex;flex-direction:column;position:relative;
-  background:#080a13;}
+  background:linear-gradient(145deg,var(--bg-a),var(--bg-b) 55%,var(--bg-c));}
 body.light{
-  background:linear-gradient(135deg, #dce4f2, #c8d8ee 50%, #b8cde8);
-}
-
-/* ── AMBIENT VIVID GLOWING SHAPES FOR AUTHENTIC GLASSMORPHISM REFRACTION ── */
-.ambient-glow-container {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-}
-.ambient-shape {
-  position: absolute;
-  pointer-events: none;
-  will-change: transform;
-}
-.shape-orange-squircle {
-  width: 290px;
-  height: 290px;
-  top: 14%;
-  left: 14%;
-  background: linear-gradient(135deg, #ff3b30 0%, #ff8c00 100%);
-  border-radius: 46px;
-  box-shadow: 0 0 80px rgba(255, 60, 0, 0.85), 0 0 160px rgba(255, 140, 0, 0.55);
-  opacity: 0.95;
-  animation: floatSquircle 20s ease-in-out infinite alternate;
-}
-.shape-purple-blob {
-  width: 360px;
-  height: 360px;
-  bottom: 8%;
-  right: 12%;
-  background: linear-gradient(135deg, #7928ca 0%, #4338ca 100%);
-  border-radius: 54px;
-  box-shadow: 0 0 100px rgba(121, 40, 202, 0.85), 0 0 180px rgba(67, 56, 202, 0.5);
-  opacity: 0.90;
-  animation: floatBlob 24s ease-in-out infinite alternate;
-}
-.shape-cyan-pill {
-  width: 300px;
-  height: 180px;
-  top: 46%;
-  right: 24%;
-  background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
-  border-radius: 60px;
-  box-shadow: 0 0 80px rgba(0, 242, 254, 0.75), 0 0 150px rgba(79, 172, 254, 0.45);
-  opacity: 0.85;
-  animation: floatPill 22s ease-in-out infinite alternate;
-}
-.shape-rose-circle {
-  width: 250px;
-  height: 250px;
-  bottom: 24%;
-  left: 30%;
-  background: linear-gradient(135deg, #ff0844 0%, #ff4b2b 100%);
-  border-radius: 40px;
-  box-shadow: 0 0 90px rgba(255, 8, 68, 0.8), 0 0 160px rgba(255, 75, 43, 0.45);
-  opacity: 0.85;
-  animation: floatRose 21s ease-in-out infinite alternate;
-}
-.shape-amber-orb {
-  width: 200px;
-  height: 200px;
-  top: 7%;
-  right: 9%;
-  background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
-  border-radius: 36px;
-  box-shadow: 0 0 70px rgba(247, 151, 30, 0.75), 0 0 130px rgba(255, 210, 0, 0.45);
-  opacity: 0.85;
-  animation: floatAmber 19s ease-in-out infinite alternate;
-}
-
-@keyframes floatSquircle {
-  0% { transform: translate(0, 0) rotate(0deg) scale(1); }
-  50% { transform: translate(40px, -30px) rotate(14deg) scale(1.08); }
-  100% { transform: translate(-30px, 35px) rotate(-10deg) scale(0.96); }
-}
-@keyframes floatBlob {
-  0% { transform: translate(0, 0) rotate(0deg) scale(1); }
-  50% { transform: translate(-45px, -35px) rotate(-12deg) scale(1.06); }
-  100% { transform: translate(30px, 25px) rotate(15deg) scale(0.95); }
-}
-@keyframes floatPill {
-  0% { transform: translate(0, 0) rotate(0deg); }
-  50% { transform: translate(-30px, 40px) rotate(-15deg); }
-  100% { transform: translate(25px, -20px) rotate(10deg); }
-}
-@keyframes floatRose {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(35px, 25px) scale(1.1); }
-  100% { transform: translate(-25px, -30px) scale(0.92); }
-}
-@keyframes floatAmber {
-  0% { transform: translate(0, 0); }
-  50% { transform: translate(-20px, 30px); }
-  100% { transform: translate(30px, -15px); }
-}
-
-body.light .ambient-shape {
-  opacity: 0.55 !important;
-  filter: blur(16px) !important;
+  background:linear-gradient(145deg,var(--bg-a),var(--bg-b) 55%,var(--bg-c));
 }
 
 /* ── APP CONTAINER ─────────────────────────────────────────── */
@@ -254,99 +154,80 @@ main{flex:1;overflow:hidden;display:flex;position:relative;z-index:1}
 ::-webkit-scrollbar{width:4px}
 ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
 
-/* ── FROSTED GLASS COMPONENTS (AUTHENTIC GLASSMORPHISM) ────── */
+/* ── CLEAN THEME-ADAPTIVE SURFACES ─────────────────────────── */
 .gc {
-  background: rgba(255, 255, 255, 0.08) !important;
-  backdrop-filter: blur(28px) saturate(210%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(210%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.18) !important;
-  border-radius: var(--radius-card) !important;
-  padding: 20px !important;
-  box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.70), 
-              inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.38), 
-              inset 0 -1px 1px 0 rgba(255, 255, 255, 0.05) !important;
-  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  background: var(--glass);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  box-shadow: var(--shadow), var(--glass-specular);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background var(--transition);
   position: relative;
 }
 .gc:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.32) !important;
-  box-shadow: 0 32px 70px -10px rgba(0, 0, 0, 0.8), 
-              inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.48) !important;
+  border-color: var(--border2);
 }
 .gc2 {
-  background: rgba(255, 255, 255, 0.11) !important;
-  backdrop-filter: blur(34px) saturate(220%) !important;
-  -webkit-backdrop-filter: blur(34px) saturate(220%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  border-radius: var(--radius-card) !important;
-  padding: 20px !important;
-  box-shadow: 0 30px 70px -10px rgba(0, 0, 0, 0.75), 
-              inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.42), 
-              inset 0 -1px 1px 0 rgba(255, 255, 255, 0.06) !important;
-  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  background: var(--glass2);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  box-shadow: var(--shadow), var(--glass-specular);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background var(--transition);
   position: relative;
 }
 .gc2:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.35) !important;
-  box-shadow: 0 36px 80px -10px rgba(0, 0, 0, 0.85), 
-              inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.52) !important;
+  border-color: var(--border3);
 }
 .gc-inner {
-  background: rgba(255, 255, 255, 0.06) !important;
-  backdrop-filter: blur(20px) !important;
-  -webkit-backdrop-filter: blur(20px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  border-radius: var(--radius-inner) !important;
-  padding: 12px !important;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25) !important;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  padding: 12px;
+  transition: background var(--transition), border-color .2s ease;
 }
 .stat-pill {
-  background: rgba(255, 255, 255, 0.08) !important;
-  backdrop-filter: blur(26px) saturate(200%) !important;
-  -webkit-backdrop-filter: blur(26px) saturate(200%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.18) !important;
-  border-radius: 20px !important;
-  padding: 16px 18px !important;
-  box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.6), 
-              inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.35) !important;
+  background: var(--glass2);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow), var(--glass-specular);
   position: relative;
   overflow: hidden;
-  transition: transform .25s ease, border-color .25s ease;
+  transition: transform .2s ease, border-color .2s ease, background var(--transition);
 }
 .stat-pill:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.28) !important;
-}
-.stat-pill::after {
-  content:'';position:absolute;top:0;left:0;right:0;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.45),transparent);
+  transform: translateY(-1px);
+  border-color: var(--border2);
 }
 .stat-v{font-size:22px;font-weight:800;margin-bottom:2px}
 .stat-l{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.6px}
 .stat-s{font-size:10px;margin-top:2px}
 
-/* Light mode overrides for crisp crystal glass */
+/* Light mode subtle crystal refinement */
 body.light .gc, body.light .gc2 {
-  background: rgba(255, 255, 255, 0.45) !important;
-  backdrop-filter: blur(26px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(26px) saturate(180%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.85) !important;
-  box-shadow: 0 20px 50px -10px rgba(40, 60, 110, 0.18), 
-              inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.95) !important;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 28px -8px rgba(40, 60, 110, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+body.light .gc-inner {
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(205, 218, 238, 0.65);
 }
 body.light .stat-pill, body.light .prof-stat-box, body.light .bdg, body.light .sess, body.light .lbr {
-  background: rgba(255, 255, 255, 0.50) !important;
-  border: 1px solid rgba(255, 255, 255, 0.88) !important;
-  box-shadow: 0 14px 36px -10px rgba(40, 60, 110, 0.12), 
-              inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.95) !important;
-  backdrop-filter: blur(18px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 20px -8px rgba(40, 60, 110, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 body.light nav {
-  background: rgba(240, 244, 250, 0.82) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.75) !important;
+  background: rgba(255, 255, 255, 0.78);
+  border-bottom: 1px solid rgba(205, 218, 238, 0.65);
 }
 
 .glass-badge-orange{
@@ -876,15 +757,6 @@ body.dark .wa-enc-pill{background:rgba(254,241,180,0.12);color:#e9edef;border-co
 </head>
 <body class="dark">
 
-<!-- AMBIENT VIVID GLOWING SHAPES FOR AUTHENTIC GLASSMORPHISM REFRACTION -->
-<div class="ambient-glow-container" aria-hidden="true">
-  <div class="ambient-shape shape-orange-squircle"></div>
-  <div class="ambient-shape shape-purple-blob"></div>
-  <div class="ambient-shape shape-cyan-pill"></div>
-  <div class="ambient-shape shape-rose-circle"></div>
-  <div class="ambient-shape shape-amber-orb"></div>
-</div>
-
 <!-- AUTH -->
 <div id="auth-screen" class="auth-screen">
   <div class="auth-card">
@@ -920,10 +792,6 @@ body.dark .wa-enc-pill{background:rgba(254,241,180,0.12);color:#e9edef;border-co
         </div>
       </div>
       <div id="ar" style="display:none">
-        <div style="text-align:center;margin-bottom:14px">
-        <div id="ep-photo-preview" style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--t2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;margin:0 auto 8px;cursor:pointer;overflow:hidden;border:3px solid var(--border2)" onclick="document.getElementById('photo-input').click()"></div>
-        <div style="font-size:11px;color:var(--text3)">Tap to change photo</div>
-      </div>
         <div style="display:flex;flex-direction:column;gap:10px">
           <div><div class="fl">Full name</div><input id="reg-name" class="finp" placeholder="Your name"></div>
           <div><div class="fl">College</div><input id="reg-college" class="finp" placeholder="Your college"></div>
@@ -1102,7 +970,7 @@ body.dark .wa-enc-pill{background:rgba(254,241,180,0.12);color:#e9edef;border-co
           Real-time peer messaging, collaboration, and learning session coordination.
         </p>
         <div style="display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--text4);background:var(--glass2);padding:6px 14px;border-radius:100px;border:1px solid var(--border)">
-          <i class="ti ti-lock" style="font-size:12px"></i> End-to-end peer encrypted
+          <i class="ti ti-lock" style="font-size:12px"></i> Private peer-to-peer messaging
         </div>
       </div>
 
@@ -1381,9 +1249,37 @@ body.dark .wa-enc-pill{background:rgba(254,241,180,0.12);color:#e9edef;border-co
 // ── CONFIG ───────────────────────────────────────────────────
 const API = 'https://skillswap-backend-3j6g.onrender.com/api/v1';
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-let calY = 2026, calM = 5, isDark = false;
+const _initNow = new Date();
+let calY = _initNow.getFullYear(), calM = _initNow.getMonth(), isDark = true;
 let currentUser = null;
 let allUsers = []; // cache for discover/filter
+let cachedSessions = []; // cache for calendar highlighting
+let pendingRegisterCollege = '';
+
+// ── SECURITY HELPERS ─────────────────────────────────────────
+function esc(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+function safeUrl(url) {
+  if (!url) return '';
+  const trimmed = String(url).trim();
+  if (/^https?:\/\//i.test(trimmed)) return esc(trimmed);
+  return '';
+}
+function safeImgUrl(url) {
+  if (!url) return '';
+  const trimmed = String(url).trim();
+  if (/^(https?:\/\/|data:image\/(png|jpeg|jpg|webp|gif);base64,)/i.test(trimmed)) {
+    return trimmed.replace(/["'()\\]/g, '');
+  }
+  return '';
+}
 
 // ── HELPERS ──────────────────────────────────────────────────
 function avatarBg(name) {
@@ -1411,7 +1307,7 @@ async function apiCall(path, method='GET', body=null) {
 function toast(msg, type='p') {
   const t = document.getElementById('toast');
   const c = type==='t'?'var(--t)':type==='p'?'var(--p)':'var(--a)';
-  t.innerHTML = `<i class="ti ti-check-circle" style="color:${c};font-size:15px"></i>${msg}`;
+  t.innerHTML = `<i class="ti ti-check-circle" style="color:${c};font-size:15px"></i><span>${esc(msg)}</span>`;
   t.style.display = 'flex'; setTimeout(()=>t.style.display='none', 3000);
 }
 
@@ -1507,11 +1403,16 @@ async function enterApp(user) {
   const ini = initials(name);
   document.getElementById('nav-av').textContent = ini;
   document.getElementById('home-name').textContent = name.split(' ')[0];
-  // Create profile on backend if first time
-  await apiCall('/users/', 'POST', {
-    uid: user.uid, display_name: name, email: user.email,
-    college: '', bio: '', skills_teach: [], skills_learn: []
-  });
+  // Only create profile if it doesn't already exist (avoids 409 on every login)
+  let existingProfile = await apiCall('/users/me');
+  if (!existingProfile) {
+    existingProfile = await apiCall('/users/', 'POST', {
+      display_name: name,
+      college: pendingRegisterCollege || '',
+      bio: ''
+    });
+    pendingRegisterCollege = '';
+  }
   loadHome();
   loadActivityFeed();
   loadSavedAccentTheme();
@@ -1566,15 +1467,17 @@ function renderHomeSkills(profile) {
   if (teach.length > 0) {
     html += `<div class="sec-float">I can teach</div>`;
     teach.slice(0,3).forEach(s => {
-      const name = skillName(s);
+      const name = esc(skillName(s));
+      const lvl = typeof s === 'object' ? (s.level || 'Intermediate') : 'Intermediate';
+      const pct = {Beginner:30, Intermediate:55, Advanced:78, Expert:95}[lvl] || 60;
       html += `<div style="margin-bottom:6px"><div style="font-size:11px;font-weight:500">${name}</div>
-        <div class="prog"><div class="prog-f" style="width:75%;background:var(--p)"></div></div></div>`;
+        <div class="prog"><div class="prog-f" style="width:${pct}%;background:var(--p)"></div></div></div>`;
     });
   }
   html += `</div><div>`;
   if (learn.length > 0) {
     html += `<div class="sec-float">I want to learn</div><div class="tag-row">`;
-    learn.forEach(s => { html += `<span class="pill pa">${skillName(s)}</span>`; });
+    learn.forEach(s => { html += `<span class="pill pa">${esc(skillName(s))}</span>`; });
     html += `</div>`;
   }
   html += `</div></div>`;
@@ -1605,13 +1508,13 @@ function renderHomeMatches(matches) {
     .slice(0,1)
     .join('');
     html += `<div class="gc-inner" style="display:flex;align-items:center;gap:8px">
-      <div class="av av-sm" style="background:${bg};color:#fff">${ini}</div>
-      <div style="flex:1">
-        <div style="font-size:12px;font-weight:600">${name}</div>
-        <div style="display:flex;gap:4px;margin-top:2px">
-          <span class="pill pb" style="font-size:9px">${teach||'—'}</span>
+      <div class="av av-sm" style="background:${bg};color:#fff">${esc(ini)}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(name)}</div>
+        <div style="display:flex;gap:4px;margin-top:2px;flex-wrap:wrap">
+          <span class="pill pb" style="font-size:9px">${esc(teach||'—')}</span>
           <i class="ti ti-arrows-exchange" style="color:var(--text4);font-size:10px"></i>
-          <span class="pill pp" style="font-size:9px">${learn||'—'}</span>
+          <span class="pill pp" style="font-size:9px">${esc(learn||'—')}</span>
         </div>
       </div>
       <div class="mring ${pct>=85?'mring-hi':'mring-md'}" style="width:34px;height:34px">${pct}%</div>
@@ -1637,17 +1540,18 @@ function renderHomeSession(sessions) {
   const mo = MONTHS[d.getMonth()].slice(0,3).toUpperCase();
   const day = d.getDate();
   const time = d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  const meetHref = safeUrl(todaySess.meet_link);
   card.innerHTML = `<div class="sh"><h2>Today's session</h2><span class="pill pt">● Live soon</span></div>
     <div style="display:flex;gap:11px;align-items:flex-start;margin-bottom:12px">
-      <div class="sess-t"><div class="smo">${mo}</div><div class="sd">${day}</div><div style="font-size:9px;color:var(--text4);margin-top:1px">${time}</div></div>
+      <div class="sess-t"><div class="smo">${mo}</div><div class="sd">${day}</div><div style="font-size:9px;color:var(--text4);margin-top:1px">${esc(time)}</div></div>
       <div style="flex:1">
-        <div style="font-size:13px;font-weight:600;margin-bottom:4px">${todaySess.topic||'Session'}</div>
-        <div style="font-size:11px;color:var(--text3)">${todaySess.duration||'60 minutes'}</div>
-        ${todaySess.meet_link?`<div style="margin-top:7px"><a href="${todaySess.meet_link}" target="_blank" style="font-size:11px;color:var(--b);text-decoration:none"><i class="ti ti-video"></i> Join meeting</a></div>`:''}
+        <div style="font-size:13px;font-weight:600;margin-bottom:4px">${esc(todaySess.topic||'Session')}</div>
+        <div style="font-size:11px;color:var(--text3)">${esc(todaySess.duration||'60 minutes')}</div>
+        ${meetHref?`<div style="margin-top:7px"><a href="${meetHref}" target="_blank" rel="noopener noreferrer" style="font-size:11px;color:var(--b);text-decoration:none"><i class="ti ti-video"></i> Join meeting</a></div>`:''}
       </div>
     </div>
     <div style="display:flex;gap:6px">
-      ${todaySess.meet_link?`<a href="${todaySess.meet_link}" target="_blank" class="btn btn-t btn-sm"><i class="ti ti-video"></i>Join session</a>`:''}
+      ${meetHref?`<a href="${meetHref}" target="_blank" rel="noopener noreferrer" class="btn btn-t btn-sm"><i class="ti ti-video"></i>Join session</a>`:''}
     </div>`;
 }
 
@@ -1687,10 +1591,10 @@ function renderDiscover(list) {
     return `<div class="gc" style="cursor:default;transition:border-color .2s"
         onmouseover="this.style.borderColor='var(--p)'" onmouseout="this.style.borderColor=''">
       <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:10px">
-        <div class="av av-md" style="background:${bg};color:#fff">${ini}</div>
+        <div class="av av-md" style="background:${bg};color:#fff">${esc(ini)}</div>
         <div style="flex:1">
-          <div style="font-weight:600;font-size:13px">${name}</div>
-          <div style="font-size:11px;color:var(--text3)">${u.college||''}</div>
+          <div style="font-weight:600;font-size:13px">${esc(name)}</div>
+          <div style="font-size:11px;color:var(--text3)">${esc(u.college||'')}</div>
           <div style="font-size:11px;color:var(--a);margin-top:2px">
             ${rating!=='—'?'★ '+rating:'No rating yet'}
             <span style="color:var(--text4);margin-left:3px">${sessions} sessions</span>
@@ -1700,13 +1604,13 @@ function renderDiscover(list) {
       <div class="gc-inner" style="margin-bottom:10px">
         <div style="font-size:10px;color:var(--text3);margin-bottom:5px;font-weight:500">Skill exchange</div>
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-          <span class="pill pb">${teach}</span>
+          <span class="pill pb">${esc(teach)}</span>
           <i class="ti ti-arrows-exchange" style="color:var(--text4);font-size:12px"></i>
-          <span class="pill pp">${learn}</span>
+          <span class="pill pp">${esc(learn)}</span>
         </div>
       </div>
       <div style="display:flex;gap:6px">
-        <button class="btn btn-p btn-sm" style="flex:1" onclick="connectUser('${u.uid}','${name}')">
+        <button class="btn btn-p btn-sm connect-btn" style="flex:1" data-uid="${esc(u.uid)}" data-name="${esc(name)}" onclick="connectUser(this.dataset.uid,this.dataset.name,this)">
           <i class="ti ti-arrows-exchange"></i>Connect</button>
       </div>
     </div>`;
@@ -1717,18 +1621,16 @@ function filterDiscover() {
   const filtered = allUsers.filter(u =>
     (u.display_name||'').toLowerCase().includes(q) ||
     (u.college||'').toLowerCase().includes(q) ||
-    (u.skills_teach||[]).join(' ').toLowerCase().includes(q) ||
-    (u.skills_learn||[]).join(' ').toLowerCase().includes(q)
+    (u.skills_teach||[]).map(skillName).join(' ').toLowerCase().includes(q) ||
+    (u.skills_learn||[]).map(skillName).join(' ').toLowerCase().includes(q)
   );
   renderDiscover(filtered);
 }
-async function connectUser(uid, name) {
-
-    const btn = event?.target;
-
+async function connectUser(uid, name, btn) {
+    const origHtml = btn ? btn.innerHTML : '';
     if (btn) {
         btn.disabled = true;
-        btn.innerText = "Connecting...";
+        btn.textContent = "Connecting...";
     }
 
     const res = await apiCall(
@@ -1740,25 +1642,18 @@ async function connectUser(uid, name) {
     );
 
     if (res) {
-
         toast(`Connection request sent to ${name}! 🎉`, "t");
-
-        // Refresh all related pages
         await loadHome();
         await loadMatches();
         await loadNotifications();
-
     } else {
-
         toast("Unable to send connection request.", "a");
-
     }
 
     if (btn) {
         btn.disabled = false;
-        btn.innerText = "Connect";
+        btn.innerHTML = origHtml || '<i class="ti ti-arrows-exchange"></i>Connect';
     }
-
 }
 
 // ── MATCHES ──────────────────────────────────────────────────
@@ -1786,20 +1681,20 @@ async function loadMatches() {
     .join(', ') || '—';
     const rating = u.rating ? u.rating.toFixed(1)+'★' : '—';
     return `<div class="gc" style="display:flex;gap:12px;align-items:center">
-      <div class="av av-md" style="background:${bg};color:#fff">${ini}</div>
+      <div class="av av-md" style="background:${bg};color:#fff">${esc(ini)}</div>
       <div style="flex:1">
-        <div style="font-weight:600;font-size:13px;margin-bottom:2px">${name}</div>
-        <div style="font-size:11px;color:var(--text3);margin-bottom:5px">${u.college||''} · ${rating} · ${u.sessions_count||0} sessions</div>
+        <div style="font-weight:600;font-size:13px;margin-bottom:2px">${esc(name)}</div>
+        <div style="font-size:11px;color:var(--text3);margin-bottom:5px">${esc(u.college||'')} · ${rating} · ${u.sessions_count||0} sessions</div>
         <div style="display:flex;gap:5px;flex-wrap:wrap">
-          <span class="pill pb" style="font-size:9px">${teach}</span>
+          <span class="pill pb" style="font-size:9px">${esc(teach)}</span>
           <i class="ti ti-arrows-exchange" style="color:var(--text4);font-size:10px"></i>
-          <span class="pill pp" style="font-size:9px">${learn}</span>
+          <span class="pill pp" style="font-size:9px">${esc(learn)}</span>
         </div>
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:7px">
         <div class="mring ${pct>=85?'mring-hi':'mring-md'}" style="width:40px;height:40px;font-size:12px">${pct}%</div>
         <div style="display:flex;gap:5px">
-          <button class="btn btn-p btn-sm" onclick="connectUser('${u.uid}','${name}')"><i class="ti ti-check"></i>Connect</button>
+          <button class="btn btn-p btn-sm" data-uid="${esc(u.uid)}" data-name="${esc(name)}" onclick="connectUser(this.dataset.uid,this.dataset.name,this)"><i class="ti ti-check"></i>Connect</button>
         </div>
       </div>
     </div>`;
@@ -1811,6 +1706,8 @@ async function loadSessions() {
   const el = document.getElementById('sessions-list');
   el.innerHTML = '<div class="loading"><i class="ti ti-loader"></i> Loading…</div>';
   const sessions = await apiCall('/sessions/');
+  cachedSessions = sessions || [];
+  buildCal();
   if (!sessions || sessions.length === 0) {
     el.innerHTML = '<div class="empty-state"><i class="ti ti-calendar-off"></i>No sessions yet.<br>Click + New to schedule one!</div>';
     return;
@@ -1823,18 +1720,66 @@ async function loadSessions() {
     const time = d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
     const isToday = d.toDateString() === now.toDateString();
     const isPast = d < now;
+    const meetHref = safeUrl(s.meet_link);
+    const canReview = isPast || s.status === 'completed';
+    const label = s.status === 'completed' ? 'Completed' : s.status === 'cancelled' ? 'Cancelled' : isToday ? 'Today' : isPast ? 'Past' : d.toLocaleDateString([],{weekday:'short'});
     return `<div class="sess">
-      <div class="sess-t"><div class="smo">${mo}</div><div class="sd">${day}</div><div style="font-size:9px;color:var(--text4);margin-top:1px">${time}</div></div>
-      <div style="flex:1">
-        <div style="font-size:12px;font-weight:600;margin-bottom:2px">${s.topic||'Session'}</div>
-        <div style="font-size:10px;color:var(--text3);margin-bottom:5px">${s.duration||'60 minutes'}</div>
-        <div style="display:flex;gap:5px;align-items:center">
-          <span class="pill ${isToday?'pt':'pgr'}" style="font-size:9px">${isToday?'Today':isPast?'Done':d.toLocaleDateString([],{weekday:'short'})}</span>
-          ${s.meet_link&&!isPast?`<a href="${s.meet_link}" target="_blank" class="btn btn-t btn-sm" style="font-size:10px;padding:3px 8px"><i class="ti ti-video"></i>Join</a>`:''}
+      <div class="sess-t"><div class="smo">${mo}</div><div class="sd">${day}</div><div style="font-size:9px;color:var(--text4);margin-top:1px">${esc(time)}</div></div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:12px;font-weight:600;margin-bottom:2px">${esc(s.topic||'Session')}</div>
+        <div style="font-size:10px;color:var(--text3);margin-bottom:5px">${esc(s.partner_name ? 'with ' + s.partner_name + ' · ' : '')}${esc(s.duration||'60 minutes')}</div>
+        <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+          <span class="pill ${isToday&&s.status!=='cancelled'?'pt':'pgr'}" style="font-size:9px">${esc(label)}</span>
+          ${meetHref&&!isPast&&s.status!=='cancelled'?`<a href="${meetHref}" target="_blank" rel="noopener noreferrer" class="btn btn-t btn-sm" style="font-size:10px;padding:3px 8px"><i class="ti ti-video"></i>Join</a>`:''}
+          ${canReview&&s.partner_uid&&s.status!=='cancelled'?`<button class="btn btn-o btn-sm" style="font-size:10px;padding:3px 8px" data-sid="${esc(s.session_id)}" data-puid="${esc(s.partner_uid)}" data-pname="${esc(s.partner_name||'Partner')}" onclick="openReviewModal(this.dataset.sid,this.dataset.puid,this.dataset.pname)"><i class="ti ti-star"></i>Review</button>`:''}
         </div>
       </div>
     </div>`;
   }).join('');
+}
+function openReviewModal(sessionId, partnerUid, partnerName) {
+  const existing = document.getElementById('review-modal');
+  if (existing) existing.remove();
+  const modal = document.createElement('div');
+  modal.id = 'review-modal';
+  modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px;box-sizing:border-box';
+  modal.innerHTML = `
+    <div style="background:var(--card);border-radius:18px;padding:24px;width:100%;max-width:380px;border:1px solid var(--border2);box-shadow:var(--shadow2)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <h2 style="font-size:15px;font-weight:600">Review ${esc(partnerName)}</h2>
+        <button class="btn-icon btn" onclick="document.getElementById('review-modal').remove()"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="fl">Rating (1–5)</div>
+      <select id="rv-rating" class="finp" style="margin-bottom:10px">
+        <option value="5">★★★★★ (5)</option>
+        <option value="4">★★★★☆ (4)</option>
+        <option value="3">★★★☆☆ (3)</option>
+        <option value="2">★★☆☆☆ (2)</option>
+        <option value="1">★☆☆☆☆ (1)</option>
+      </select>
+      <div class="fl">Feedback</div>
+      <textarea id="rv-text" class="finp" rows="3" placeholder="Share how the session went (min 5 chars)..." style="resize:none;margin-bottom:14px"></textarea>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn btn-o btn-sm" onclick="document.getElementById('review-modal').remove()">Cancel</button>
+        <button class="btn btn-p btn-sm" id="rv-submit-btn"><i class="ti ti-send"></i>Submit</button>
+      </div>
+    </div>`;
+  document.body.appendChild(modal);
+  document.getElementById('rv-submit-btn').onclick = async () => {
+    const rating = parseInt(document.getElementById('rv-rating').value, 10);
+    const text = document.getElementById('rv-text').value.trim();
+    if (text.length < 5) { toast('Please write at least 5 characters', 'a'); return; }
+    const res = await apiCall('/reviews/', 'POST', {
+      to_uid: partnerUid, session_id: sessionId, rating, text
+    });
+    if (res) {
+      modal.remove();
+      toast('Review submitted! ⭐', 't');
+      loadProfile();
+    } else {
+      toast('Could not submit review (maybe already reviewed)', 'a');
+    }
+  };
 }
 async function toggleNS(){
   const f=document.getElementById('ns-form');
@@ -1847,7 +1792,7 @@ async function toggleNS(){
     sel.innerHTML = '<option value="">Select a partner...</option>';
     if(matches){
       matches.filter(m=>m.status==='accepted'||m.status==='active').forEach(m=>{
-        sel.innerHTML += `<option value="${m.partner_uid}">${m.partner_name}</option>`;
+        sel.innerHTML += `<option value="${esc(m.partner_uid)}">${esc(m.partner_name)}</option>`;
       });
     }
   }
@@ -1885,9 +1830,9 @@ async function loadLeaderboard() {
     const medals = ['🥇','🥈','🥉'];
     return `<div class="lbr">
       <div style="font-size:12px;font-weight:700;width:18px;text-align:center;color:${i<3?['#ffd700','#c0c0c0','#cd7f32'][i]:'var(--text4)'}">${i<3?medals[i]:i+1}</div>
-      <div class="av av-sm" style="background:${bg};color:#fff">${ini}</div>
-      <div style="flex:1"><div style="font-size:12px;font-weight:600">${name}</div><div style="font-size:10px;color:var(--text4)">${u.college||''}</div></div>
-      <div style="font-size:12px;font-weight:700;color:var(--t2)">${val}</div>
+      <div class="av av-sm" style="background:${bg};color:#fff">${esc(ini)}</div>
+      <div style="flex:1"><div style="font-size:12px;font-weight:600">${esc(name)}</div><div style="font-size:10px;color:var(--text4)">${esc(u.college||'')}</div></div>
+      <div style="font-size:12px;font-weight:700;color:var(--t2)">${esc(val)}</div>
     </div>`;
   };
   document.getElementById('lb-sess').innerHTML = bySess && bySess.length
@@ -1974,10 +1919,10 @@ function renderTeachSkills(skills) {
     const level = typeof s === 'object' ? (s.level || 'Intermediate') : 'Intermediate';
     const pct = {Beginner:30, Intermediate:55, Advanced:78, Expert:95}[level] || 60;
     return `<div class="skill-row">
-      <span class="pill pt" style="min-width:85px;justify-content:center;font-size:10px">${name}</span>
+      <span class="pill pt" style="min-width:85px;justify-content:center;font-size:10px">${esc(name)}</span>
       <div class="prog" style="flex:1"><div class="prog-f" style="width:${pct}%;background:var(--p)"></div></div>
-      <span style="font-size:9px;color:var(--text3);min-width:65px">${level}</span>
-      <button class="btn-icon btn" style="width:22px;height:22px" onclick="removeSkill('teach','${name}')">
+      <span style="font-size:9px;color:var(--text3);min-width:65px">${esc(level)}</span>
+      <button class="btn-icon btn" style="width:22px;height:22px" data-skill="${esc(name)}" onclick="removeSkill('teach',this.dataset.skill)">
         <i class="ti ti-trash" style="font-size:10px"></i></button>
     </div>`;
   }).join('');
@@ -1991,7 +1936,7 @@ function renderLearnSkills(skills) {
   }
   el.innerHTML = skills.map(s => {
     const name = skillName(s);
-    return `<span class="pill pa" style="cursor:pointer" onclick="removeSkill('learn','${name}')">${name} ×</span>`;
+    return `<span class="pill pa" style="cursor:pointer" data-skill="${esc(name)}" onclick="removeSkill('learn',this.dataset.skill)">${esc(name)} ×</span>`;
   }).join('');
 }
 
@@ -2022,14 +1967,15 @@ async function loadReviews() {
   }
   el.innerHTML = reviews.map(r => {
     const stars = '★'.repeat(r.rating) + '<span style="color:var(--border2)">' + '★'.repeat(5-r.rating) + '</span>';
+    const dateLabel = r.created_at && !isNaN(Date.parse(r.created_at)) ? new Date(r.created_at).toLocaleDateString() : 'Recent';
     return `<div class="gc-inner" style="margin-bottom:8px">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px">
-        <div class="av av-sm" style="background:${avatarBg(r.from_name||'?')};color:#fff">${initials(r.from_name||'?')}</div>
-        <div style="flex:1"><div style="font-size:12px;font-weight:600">${r.from_name||'Anonymous'}</div>
-          <div style="font-size:9px;color:var(--text4)">${new Date(r.created_at).toLocaleDateString()}</div></div>
+        <div class="av av-sm" style="background:${avatarBg(r.from_name||'?')};color:#fff">${esc(initials(r.from_name||'?'))}</div>
+        <div style="flex:1"><div style="font-size:12px;font-weight:600">${esc(r.from_name||'Anonymous')}</div>
+          <div style="font-size:9px;color:var(--text4)">${esc(dateLabel)}</div></div>
         <div style="color:var(--a);font-size:12px">${stars}</div>
       </div>
-      <p style="font-size:11px;line-height:1.5;font-style:italic">"${r.text}"</p>
+      <p style="font-size:11px;line-height:1.5;font-style:italic">"${esc(r.text)}"</p>
     </div>`;
   }).join('');
 }
@@ -2121,9 +2067,9 @@ function openEditProfile() {
         <button class="btn-icon btn" onclick="document.getElementById('edit-modal').remove()"><i class="ti ti-x"></i></button>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px">
-        <div><div class="fl">Full name</div><input id="ep-name" class="finp" value="${name}"></div>
-        <div><div class="fl">College / University</div><input id="ep-college" class="finp" value="${college}"></div>
-        <div><div class="fl">Bio</div><textarea id="ep-bio" class="finp" rows="2" style="resize:none">${bio}</textarea></div>
+        <div><div class="fl">Full name</div><input id="ep-name" class="finp" value="${esc(name)}"></div>
+        <div><div class="fl">College / University</div><input id="ep-college" class="finp" value="${esc(college)}"></div>
+        <div><div class="fl">Bio</div><textarea id="ep-bio" class="finp" rows="2" style="resize:none">${esc(bio)}</textarea></div>
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
         <button class="btn btn-o btn-sm" onclick="document.getElementById('edit-modal').remove()">Cancel</button>
@@ -2172,14 +2118,10 @@ async function uploadPhoto(input) {
       applyPhoto(base64);
       // Save to localStorage as backup
       try { localStorage.setItem('skillswap-photo-' + currentUser.uid, base64); } catch(e) {}
-      // Save to backend
-      try {
-        await currentUser.updateProfile({ photoURL: base64 });
-        await apiCall('/users/me', 'PUT', { photo_url: base64 });
-        toast('Photo updated! ✅', 't');
-      } catch(err) {
-        toast('Photo saved locally ✅', 't');
-      }
+      // Save to backend (photo_url is now supported by UserUpdate)
+      const res = await apiCall('/users/me', 'PUT', { photo_url: base64 });
+      if (res) toast('Photo updated! ✅', 't');
+      else toast('Photo saved locally ✅', 't');
     };
     img.src = e.target.result;
   };
@@ -2187,12 +2129,13 @@ async function uploadPhoto(input) {
 }
 
 function applyPhoto(url) {
-  if (!url) return;
+  const safe = safeImgUrl(url);
+  if (!safe) return;
   ['profile-av', 'nav-av'].forEach(id => {
     const el = document.getElementById(id);
     if (el) {
       el.innerHTML = '';
-      el.style.backgroundImage = `url(${url})`;
+      el.style.backgroundImage = `url("${safe}")`;
       el.style.backgroundSize = 'cover';
       el.style.backgroundPosition = 'center';
     }
@@ -2300,7 +2243,7 @@ async function loadActivityFeed() {
   el.innerHTML = feed.slice(0,6).map(item => `
     <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
       <div style="width:32px;height:32px;border-radius:10px;background:var(--glass2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">${item.icon}</div>
-      <div style="flex:1;font-size:12px;color:var(--text)">${item.text}</div>
+      <div style="flex:1;font-size:12px;color:var(--text)">${esc(item.text)}</div>
     </div>`).join('');
 }
 
@@ -2424,9 +2367,8 @@ function applyThemeBackground(name, mode){
   root.setProperty('--mesh1', bg.m1);
   root.setProperty('--mesh2', bg.m2);
   root.setProperty('--mesh3', bg.m3);
-  // In dark mode keep clean dark space so glowing shapes refract through glass cards
-  document.body.style.background = mode==='dark' ? '#080a13' : `linear-gradient(135deg,${bg.a},${bg.b} 50%,${bg.c})`;
-  // Update the ::before pseudo-element via a dynamic style tag
+  // Apply clean theme-matched background (no floating shapes) in both light & dark modes
+  document.body.style.background = `linear-gradient(145deg, ${bg.a}, ${bg.b} 55%, ${bg.c})`;
   let styleTag = document.getElementById('dynamic-mesh-style');
   if(!styleTag){
     styleTag = document.createElement('style');
@@ -2437,7 +2379,7 @@ function applyThemeBackground(name, mode){
     body::before {
       display: none !important;
     }
-    .auth-screen { background: ${mode==='dark' ? '#080a13' : 'linear-gradient(135deg,'+bg.a+','+bg.b+' 50%,'+bg.c+')'} !important; }
+    .auth-screen { background: linear-gradient(145deg, ${bg.a}, ${bg.b} 55%, ${bg.c}) !important; }
     .auth-screen::before { display: none !important; }
     .wa-wallpaper.wp-theme {
       background-color: ${bg.a} !important;
@@ -2551,7 +2493,6 @@ function applyCustomTheme(){
   };
   THEME_BG['Custom'] = {light: lightBg, dark: darkBg};
   applyAccentTheme('Custom', p, s);
-  toast('Custom theme applied! 🎨','t');
 }
 function applyAccentTheme(name,primary,secondary){
   document.documentElement.style.setProperty('--p',primary);
@@ -2737,12 +2678,19 @@ function buildCal() {
   if (!lbl||!grid) return;
   lbl.textContent = MONTHS[calM] + ' ' + calY;
   const now = new Date();
+  const sessDays = new Set(
+    (cachedSessions || [])
+      .map(s => new Date(s.date_time))
+      .filter(d => !isNaN(d) && d.getFullYear() === calY && d.getMonth() === calM)
+      .map(d => d.getDate())
+  );
   grid.innerHTML = ['S','M','T','W','T','F','S'].map(d=>`<div class="cdhdr">${d}</div>`).join('');
   const first = new Date(calY,calM,1).getDay(), last = new Date(calY,calM+1,0).getDate(), prev = new Date(calY,calM,0).getDate();
   for (let i=0;i<first;i++) grid.innerHTML += `<div class="cday other">${prev-first+1+i}</div>`;
   for (let d=1;d<=last;d++) {
     const isToday = (calY===now.getFullYear()&&calM===now.getMonth()&&d===now.getDate());
-    grid.innerHTML += `<div class="cday${isToday?' today':''}">${d}</div>`;
+    const hasSess = sessDays.has(d);
+    grid.innerHTML += `<div class="cday${isToday?' today':''}${hasSess?' hase':''}">${d}</div>`;
   }
   const rem = 42-(first+last);
   for (let i=1;i<=rem;i++) grid.innerHTML += `<div class="cday other">${i}</div>`;
@@ -2819,57 +2767,19 @@ console.log("Pending:", pending);
 
     panel.innerHTML = "";
     pending.forEach(match => {
-
+        const pct = match.match_pct ?? match.score ?? 0;
         panel.innerHTML += `
-
         <div class="gc" style="margin-bottom:10px">
-
-            <div style="font-weight:600">
-
-                ${match.partner_name}
-
-            </div>
-
-            <div style="font-size:11px;color:var(--text3);margin:6px 0">
-
-                wants to connect with you.
-
-            </div>
-
+            <div style="font-weight:600">${esc(match.partner_name || 'Someone')}</div>
+            <div style="font-size:11px;color:var(--text3);margin:6px 0">wants to connect with you.</div>
             <div style="display:flex;justify-content:space-between;align-items:center">
-
-                <span class="pill pt">
-
-                    ${match.score}% Match
-
-                </span>
-
+                <span class="pill pt">${pct}% Match</span>
                 <div>
-
-                    <button
-                        class="btn btn-t btn-sm"
-                        onclick="acceptRequest('${match.match_id}')">
-
-                        Accept
-
-                    </button>
-
-                    <button
-                        class="btn btn-o btn-sm"
-                        onclick="rejectRequest('${match.match_id}')">
-
-                        Reject
-
-                    </button>
-
+                    <button class="btn btn-t btn-sm" data-mid="${esc(match.match_id)}" onclick="acceptRequest(this.dataset.mid)">Accept</button>
+                    <button class="btn btn-o btn-sm" data-mid="${esc(match.match_id)}" onclick="rejectRequest(this.dataset.mid)">Reject</button>
                 </div>
-
             </div>
-
-        </div>
-
-        `;
-
+        </div>`;
     });
 
 }
@@ -2937,6 +2847,14 @@ function clearNotifs() {
   document.body.className = isDarkSaved ? 'dark' : 'light';
   isDark = isDarkSaved;
   localStorage.setItem('skillswap-theme', isDarkSaved ? 'dark' : 'light');
+  const thumb = document.getElementById('sw-thumb');
+  const swLbl = document.getElementById('sw-lbl');
+  const swSun = document.getElementById('sw-sun');
+  const swMoon = document.getElementById('sw-moon');
+  if (thumb) thumb.className = 'switch-thumb' + (isDarkSaved ? ' right' : '');
+  if (swLbl) swLbl.textContent = isDarkSaved ? 'Dark' : 'Light';
+  if (swSun) swSun.style.color = isDarkSaved ? 'var(--text4)' : 'var(--a)';
+  if (swMoon) swMoon.style.color = isDarkSaved ? 'var(--p2)' : 'var(--text4)';
   const p = localStorage.getItem('skillswap-accent-p');
   const t2 = localStorage.getItem('skillswap-accent-t');
   if(p && t2){
@@ -2985,6 +2903,7 @@ let currentPartnerName = '';
 let currentPartnerUid = '';
 let currentChatMessages = [];
 let activeMsgListener = null;
+let activeTypingListener = null;
 
 function escapeHtml(str) {
   if (!str) return '';
@@ -3101,10 +3020,10 @@ async function openChat(chatId, partnerName, partnerUid = '') {
     msgsContainer.innerHTML = "";
     currentChatMessages = [];
 
-    // WhatsApp Encryption Notice
+    // Chat privacy notice
     const encPill = document.createElement('div');
     encPill.className = 'wa-enc-pill';
-    encPill.innerHTML = `<i class="ti ti-lock" style="margin-right:4px"></i> Messages are end-to-end peer encrypted. Only you and <strong>${escapeHtml(currentPartnerName)}</strong> can read them.`;
+    encPill.innerHTML = `<i class="ti ti-lock" style="margin-right:4px"></i> Private chat between you and <strong>${escapeHtml(currentPartnerName)}</strong>.`;
     msgsContainer.appendChild(encPill);
 
     if (!data) {
@@ -3172,9 +3091,12 @@ async function openChat(chatId, partnerName, partnerUid = '') {
     scrollChatToBottom(false);
   });
 
-  // Real-time Typing indicator listener
-  db.ref(`chats/${chatId}/typing`).off();
-  db.ref(`chats/${chatId}/typing`).on('value', snap => {
+  // Real-time Typing indicator listener (detach previous chat's listener first)
+  if (activeTypingListener) {
+    try { activeTypingListener.off(); } catch(e) {}
+  }
+  activeTypingListener = db.ref(`chats/${chatId}/typing`);
+  activeTypingListener.on('value', snap => {
     const tdata = snap.val() || {};
     const someoneTyping = Object.entries(tdata).some(([uid, val]) => uid !== currentUser.uid && val === true);
     
@@ -3271,8 +3193,8 @@ function renderChatList() {
     const hasUnread = (chat.unread || 0) > 0;
 
     list.innerHTML += `
-      <div class="ci${isActive ? ' active' : ''}" data-chat-id="${chat.chat_id}"
-           onclick="openChat('${chat.chat_id}','${escapeHtml(chat.partner_name).replace(/'/g, "\\'")}','${chat.partner_uid || ''}')">
+      <div class="ci${isActive ? ' active' : ''}" data-chat-id="${esc(chat.chat_id)}" data-partner-name="${esc(chat.partner_name)}" data-partner-uid="${esc(chat.partner_uid || '')}"
+           onclick="openChat(this.dataset.chatId,this.dataset.partnerName,this.dataset.partnerUid)">
         <div style="position:relative;flex-shrink:0">
           <div class="av av-sm" style="background:${bg};color:#fff;font-weight:600">${ini}</div>
           <div class="wa-online-dot"></div>
@@ -3558,14 +3480,11 @@ async function doRegister() {
   if (!name||!email||!password){errEl.textContent='Please fill in all fields.';errEl.style.display='block';return;}
   if (password.length<6){errEl.textContent='Password must be at least 6 characters.';errEl.style.display='block';return;}
   try {
+    pendingRegisterCollege = college;
     const cred = await auth.createUserWithEmailAndPassword(email, password);
     await cred.user.updateProfile({displayName: name});
-    // Store college immediately after register
-    setTimeout(async () => {
-      await apiCall('/users/me', 'PUT', {display_name: name, college, bio: ''});
-      document.getElementById('profile-college').textContent = college;
-    }, 1500);
   } catch(e) {
+    pendingRegisterCollege = '';
     errEl.textContent = e.code==='auth/email-already-in-use'?'An account with this email already exists.':
       e.code==='auth/invalid-email'?'Invalid email address.':e.message;
     errEl.style.display='block';
@@ -3598,11 +3517,6 @@ function handleTyping() {
 }
 function doLogout() {
   auth.signOut();
-}
-function sat(t) {
-  document.getElementById('al').style.display=t==='l'?'':'none';
-  document.getElementById('ar').style.display=t==='r'?'':'none';
-  document.querySelectorAll('.atab').forEach((e,i)=>e.classList.toggle('active',(t==='l'?i===0:i===1)));
 }
 function selectLevel(level) {
   document.getElementById('skill-level').value = level;

@@ -14,11 +14,17 @@ def _fs():
     return get_firestore()
 
 
+def _skill_name(s) -> str:
+    if isinstance(s, dict):
+        return (s.get("skill") or "").strip().lower()
+    return str(s or "").strip().lower()
+
+
 def _calc_score(me: dict, other: dict) -> int:
-    my_teach  = {(s.get("skill") or s).lower() for s in me.get("skillsTeach", [])}
-    my_learn  = {s.lower() for s in me.get("skillsLearn", [])}
-    th_teach  = {(s.get("skill") or s).lower() for s in other.get("skillsTeach", [])}
-    th_learn  = {s.lower() for s in other.get("skillsLearn", [])}
+    my_teach  = {_skill_name(s) for s in me.get("skillsTeach", []) if _skill_name(s)}
+    my_learn  = {_skill_name(s) for s in me.get("skillsLearn", []) if _skill_name(s)}
+    th_teach  = {_skill_name(s) for s in other.get("skillsTeach", []) if _skill_name(s)}
+    th_learn  = {_skill_name(s) for s in other.get("skillsLearn", []) if _skill_name(s)}
     teach_ov  = len(th_teach & my_learn)
     learn_ov  = len(my_teach & th_learn)
     r_boost   = (other.get("rating") or 0) / 5.0
@@ -41,22 +47,17 @@ async def get_suggested_matches(uid: str) -> list[SuggestedMatch]:
     me_snap = _fs().collection("users").document(uid).get()
     if not me_snap.exists:
         return []
-    me = me_snap.to_dict()
-    my_learn = [
-    (s.get("skill") if isinstance(s, dict) else s).lower()
-    for s in me.get("skillsLearn", [])
-]
-
-    if my_learn:
-        snaps = list(_fs().collection("users")
-                     .where("skillsLearn", "array_contains_any", my_learn[:10])
-                     .stream())
-        if not snaps:
-            snaps = list(_fs().collection("users").stream())
+    me = me_snap.to_dict() or {}
+    # Score all candidates case-insensitively across both teach and learn skills.
+    # (Firestore array_contains_any on skillsLearn was case-sensitive and checked
+    #  users wanting to learn the same skill rather than users who can teach it.)
+    my_learn = [_skill_name(s) for s in me.get("skillsLearn", []) if _skill_name(s)]
+    if my_learn or me.get("skillsTeach"):
+        snaps = list(_fs().collection("users").stream())
     else:
         snaps = list(_fs().collection("users")
                      .order_by("sessionsCount", direction="DESCENDING")
-                     .limit(get_settings().match_limit).stream())
+                     .limit(get_settings().match_limit + 1).stream())
 
     results = []
     for snap in snaps:
@@ -127,17 +128,31 @@ async def create_match(uid1: str, uid2: str) -> str:
 
 
 async def get_my_matches(uid: str) -> list[MatchOut]:
-    snaps = (_fs().collection("matches")
-             .where("participants", "array_contains", uid)
-             .stream())
-    results = []
+    snaps = list(_fs().collection("matches")
+                 .where("participants", "array_contains", uid)
+                 .stream())
+    match_rows = []
+    partner_uids = set()
     for snap in snaps:
-        data = snap.to_dict()
-        partner_uid = next(p for p in data["participants"] if p != uid)
-        ps = _fs().collection("users").document(partner_uid).get()
-        p = ps.to_dict() if ps.exists else {}
+        data = snap.to_dict() or {}
+        partner_uid = next((p for p in data.get("participants", []) if p != uid), "")
+        if not partner_uid:
+            continue
+        partner_uids.add(partner_uid)
+        match_rows.append((snap.id, data, partner_uid))
+
+    partners = {}
+    if partner_uids:
+        refs = [_fs().collection("users").document(puid) for puid in partner_uids]
+        for doc in _fs().get_all(refs):
+            if doc.exists:
+                partners[doc.id] = doc.to_dict() or {}
+
+    results = []
+    for mid, data, partner_uid in match_rows:
+        p = partners.get(partner_uid, {})
         results.append(MatchOut(
-            match_id=snap.id,
+            match_id=mid,
             partner_uid=partner_uid,
             partner_name=p.get("displayName", ""),
             partner_college=p.get("college", ""),
@@ -147,8 +162,8 @@ async def get_my_matches(uid: str) -> list[MatchOut]:
             partner_skills_learn=p.get("skillsLearn", []),
             match_pct=data.get("score", 0),
             status=data.get("status", "pending"),
-            sender_uid=data.get("senderUid", ""),   # ADD THIS LINE
-))
+            sender_uid=data.get("senderUid", ""),
+        ))
     results.sort(key=lambda x: x.match_pct, reverse=True)
     return results
 

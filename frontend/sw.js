@@ -25,8 +25,8 @@ self.addEventListener('push', e => {
   const data = e.data?.json() || { title: 'SkillSwap', body: 'You have a new notification!' };
   e.waitUntil(self.registration.showNotification(data.title, {
     body: data.body,
-    icon: '/manifest.json',
-    badge: '/manifest.json',
+    icon: 'https://placehold.co/192x192/5856d6/ffffff?text=SS',
+    badge: 'https://placehold.co/192x192/5856d6/ffffff?text=SS',
     tag: 'skillswap'
   }));
 });
