@@ -1,5 +1,11 @@
-const CACHE = 'skillswap-v1';
-const ASSETS = ['/', '/index.html', '/manifest.json'];
+const CACHE = 'skillswap-v2';
+const ASSETS = [
+  '/',
+  '/index.html',
+  '/manifest.json',
+  '/icons/icon-192.png',
+  '/icons/icon-512.png'
+];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).catch(() => {}));
@@ -25,8 +31,8 @@ self.addEventListener('push', e => {
   const data = e.data?.json() || { title: 'SkillSwap', body: 'You have a new notification!' };
   e.waitUntil(self.registration.showNotification(data.title, {
     body: data.body,
-    icon: 'https://placehold.co/192x192/5856d6/ffffff?text=SS',
-    badge: 'https://placehold.co/192x192/5856d6/ffffff?text=SS',
+    icon: '/icons/icon-192.png',
+    badge: '/icons/icon-192.png',
     tag: 'skillswap'
   }));
 });

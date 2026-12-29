@@ -77,61 +77,91 @@ async def create_chat(uid1: str, uid2: str, name1: str, name2: str):
     rdb = get_rtdb()
     chat_id = get_chat_id_for(uid1, uid2)
     ref = rdb.reference(f"chats/{chat_id}")
-    if ref.get():
-        return chat_id
-    ref.set({
-        "members": {
-            uid1: True,
-            uid2: True,
-        },
-        "names": {
-            uid1: name1,
-            uid2: name2,
-        },
-        "meta": {
-            "lastMessage": "",
-            "lastSender": "",
-            "lastTimestamp": int(time.time() * 1000),
-        },
-        "typing": {
-            uid1: False,
-            uid2: False,
-        },
-        "unread": {
-            uid1: 0,
-            uid2: 0,
-        },
-    })
+    if not ref.get():
+        ref.set({
+            "members": {
+                uid1: True,
+                uid2: True,
+            },
+            "names": {
+                uid1: name1,
+                uid2: name2,
+            },
+            "meta": {
+                "lastMessage": "",
+                "lastSender": "",
+                "lastTimestamp": int(time.time() * 1000),
+            },
+            "typing": {
+                uid1: False,
+                uid2: False,
+            },
+            "unread": {
+                uid1: 0,
+                uid2: 0,
+            },
+        })
+    # Keep per-user chat index in sync (avoids full RTDB scans)
+    rdb.reference(f"userChats/{uid1}/{chat_id}").set(True)
+    rdb.reference(f"userChats/{uid2}/{chat_id}").set(True)
     return chat_id
+
+
+def _format_chat_row(chat_id: str, chat: dict, uid: str):
+    members = chat.get("members", {})
+    if not isinstance(members, dict) or uid not in members:
+        return None
+    other_uid = next((k for k in members if k != uid), None)
+    if not other_uid:
+        return None
+    names = chat.get("names", {})
+    meta = chat.get("meta", {})
+    unread = chat.get("unread", {})
+    return {
+        "chat_id": chat_id,
+        "partner_uid": other_uid,
+        "partner_name": names.get(other_uid, "User"),
+        "last_message": meta.get("lastMessage", ""),
+        "last_sender": meta.get("lastSender", ""),
+        "last_time": meta.get("lastTimestamp", 0),
+        "unread": unread.get(uid, 0),
+        "partner_unread": unread.get(other_uid, 0),
+    }
 
 
 async def get_user_chats(uid: str):
     rdb = get_rtdb()
+    result = []
+
+    # Fast path: use userChats/{uid} index
+    index = rdb.reference(f"userChats/{uid}").get()
+    if isinstance(index, dict) and index:
+        for chat_id in index.keys():
+            chat = rdb.reference(f"chats/{chat_id}").get()
+            if not isinstance(chat, dict):
+                continue
+            row = _format_chat_row(chat_id, chat, uid)
+            if row:
+                result.append(row)
+        result.sort(key=lambda x: x["last_time"], reverse=True)
+        return result
+
+    # Fallback for legacy chats created before userChats index: scan once & backfill
     chats = rdb.reference("chats").get()
     if not chats or not isinstance(chats, dict):
         return []
 
-    result = []
+    backfill = {}
     for chat_id, chat in chats.items():
         if not isinstance(chat, dict):
             continue
-        members = chat.get("members", {})
-        if not isinstance(members, dict) or uid not in members:
-            continue
-        other_uid = next((k for k in members if k != uid), None)
-        if not other_uid:
-            continue
-        names = chat.get("names", {})
-        meta = chat.get("meta", {})
-        unread = chat.get("unread", {})
-        result.append({
-            "chat_id": chat_id,
-            "partner_uid": other_uid,
-            "partner_name": names.get(other_uid, "User"),
-            "last_message": meta.get("lastMessage", ""),
-            "last_time": meta.get("lastTimestamp", 0),
-            "unread": unread.get(uid, 0),
-        })
+        row = _format_chat_row(chat_id, chat, uid)
+        if row:
+            result.append(row)
+            backfill[chat_id] = True
+
+    if backfill:
+        rdb.reference(f"userChats/{uid}").update(backfill)
 
     result.sort(key=lambda x: x["last_time"], reverse=True)
     return result

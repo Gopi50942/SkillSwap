@@ -58,8 +58,13 @@ async def remove_learn(skill: str, user=Depends(get_current_user)):
     return await user_service.remove_learn_skill(user["uid"], skill)
 
 @router.get("/", response_model=list[UserProfile])
-async def list_users(user=Depends(get_current_user), search: str = ""):
-    users_list = await user_service.get_all_users()
+async def list_users(
+    user=Depends(get_current_user),
+    search: str = "",
+    limit: int = 100,
+    offset: int = 0,
+):
+    users_list = await user_service.get_all_users(limit=limit, offset=offset)
     if search:
         q = search.lower()
         users_list = [u for u in users_list if

@@ -7,6 +7,15 @@
         ".validate": "newData.hasChildren(['online','lastSeen']) && newData.child('online').isBoolean() && newData.child('lastSeen').isNumber()"
       }
     },
+    "userChats": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$chatId": {
+          ".write": "auth != null && ($chatId.beginsWith(auth.uid + '__') || $chatId.endsWith('__' + auth.uid))",
+          ".validate": "newData.isBoolean()"
+        }
+      }
+    },
     "chats": {
       "$chatId": {
         // chatId is uid1__uid2 (sorted). Only exact participants can read/write.

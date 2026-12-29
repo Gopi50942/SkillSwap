@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SkillSwap</title>
+<meta name="theme-color" content="#5856d6">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
@@ -830,6 +834,14 @@ body.light .wa-reply-quote{background:rgba(0,0,0,0.06)}
 }
 
 .level-btn.selected{background:var(--p)!important;color:#fff!important;border-color:var(--p)!important;}
+.mtab-row{display:flex;gap:6px;flex-wrap:wrap;background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:4px}
+.mtab{flex:1;min-width:96px;padding:8px 12px;border-radius:10px;border:none;background:transparent;color:var(--text3);
+  font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all .18s;font-family:var(--font)}
+.mtab:hover{color:var(--text)}
+.mtab.active{background:var(--p);color:#fff;box-shadow:0 4px 12px var(--p3)}
+.mtab-badge{min-width:18px;height:18px;padding:0 5px;border-radius:9px;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;background:var(--r);color:#fff}
+.mtab.active .mtab-badge{background:rgba(255,255,255,0.28);color:#fff}
+.disc-filter{min-width:120px;width:auto;padding:8px 10px;border-radius:12px;font-size:12px}
 </style>
 </head>
 <body class="dark">
@@ -957,9 +969,18 @@ body.light .wa-reply-quote{background:rgba(0,0,0,0.06)}
     <div class="sh"><h2>My skills overview</h2><button class="btn btn-o btn-sm" onclick="goto('profile')">Edit</button></div>
     <div class="loading"><i class="ti ti-loader"></i> Loading…</div>
   </div>
-  <div class="gc" id="home-activity-card">
-    <div class="sh"><h2>Activity feed</h2></div>
-    <div id="activity-list"><div class="loading"><i class="ti ti-loader"></i> Loading…</div></div>
+  <div class="g2">
+    <div class="gc" id="challenges-card">
+      <div class="sh">
+        <h2>Weekly challenges</h2>
+        <span class="pill pa" id="streak-badge" style="display:none">🔥 0 wk streak</span>
+      </div>
+      <div id="challenges-list"><div class="loading"><i class="ti ti-loader"></i> Loading…</div></div>
+    </div>
+    <div class="gc" id="home-activity-card">
+      <div class="sh"><h2>Activity feed</h2></div>
+      <div id="activity-list"><div class="loading"><i class="ti ti-loader"></i> Loading…</div></div>
+    </div>
   </div>
 </div>
 
@@ -967,10 +988,17 @@ body.light .wa-reply-quote{background:rgba(0,0,0,0.06)}
 <div class="page" id="page-discover">
   <div><h1>Discover skills</h1><p style="margin-top:2px">Browse the community skill marketplace</p></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-    <div class="sbar" style="flex:1;min-width:160px">
+    <div class="sbar" style="flex:1;min-width:180px">
       <i class="ti ti-search" style="color:var(--text4);font-size:13px"></i>
       <input placeholder="Search skills, people, colleges…" id="dsearch" oninput="filterDiscover()">
     </div>
+    <select id="dfilter-skill" class="finp disc-filter" onchange="filterDiscover()"><option value="">All skills</option></select>
+    <select id="dfilter-college" class="finp disc-filter" onchange="filterDiscover()"><option value="">All colleges</option></select>
+    <select id="dfilter-rating" class="finp disc-filter" onchange="filterDiscover()">
+      <option value="0">Any rating</option>
+      <option value="4">4.0+ ★</option>
+      <option value="4.5">4.5+ ★</option>
+    </select>
   </div>
   <div class="g2" id="disc-grid"><div class="loading"><i class="ti ti-loader"></i> Loading users…</div></div>
 </div>
@@ -981,8 +1009,12 @@ body.light .wa-reply-quote{background:rgba(0,0,0,0.06)}
     <div><h1>Your matches</h1><p style="margin-top:2px">Smart-paired by skill compatibility</p></div>
     <button class="btn btn-o btn-sm" onclick="loadMatches()"><i class="ti ti-refresh"></i>Refresh</button>
   </div>
-  <div class="sec-float">Suggested for you</div>
-  <div id="match-list"><div class="loading"><i class="ti ti-loader"></i> Loading matches…</div></div>
+  <div class="mtab-row">
+    <button class="mtab active" data-mtab="suggested" onclick="setMatchTab('suggested')">Suggested</button>
+    <button class="mtab" data-mtab="pending" onclick="setMatchTab('pending')">Pending <span class="mtab-badge" id="mtab-pending-cnt" style="display:none">0</span></button>
+    <button class="mtab" data-mtab="connected" onclick="setMatchTab('connected')">Connected <span class="mtab-badge" id="mtab-conn-cnt" style="display:none;background:var(--t)">0</span></button>
+  </div>
+  <div id="match-list" style="display:flex;flex-direction:column;gap:10px"><div class="loading"><i class="ti ti-loader"></i> Loading matches…</div></div>
 </div>
 
 <!-- CHAT -->
@@ -1265,6 +1297,10 @@ body.light .wa-reply-quote{background:rgba(0,0,0,0.06)}
 
     <div style="display:flex;flex-direction:column;gap:12px">
       <div class="gc">
+        <h2 style="margin-bottom:10px">Activity analytics</h2>
+        <div id="analytics-chart"><div class="loading"><i class="ti ti-loader"></i> Loading…</div></div>
+      </div>
+      <div class="gc">
         <h2 style="margin-bottom:10px">Reviews received</h2>
         <div id="reviews-list"><div class="loading"><i class="ti ti-loader"></i> Loading…</div></div>
       </div>
@@ -1382,8 +1418,16 @@ function avatarBg(name) {
 function initials(name) {
   return (name||'?').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2) || '?';
 }
+let _wakeToastShown = false;
 async function apiCall(path, method='GET', body=null) {
   if (!currentUser) return null;
+  let wakeTimer = null;
+  if (!_wakeToastShown) {
+    wakeTimer = setTimeout(() => {
+      _wakeToastShown = true;
+      toast('Waking up free server… first load may take a moment', 'p');
+    }, 3500);
+  }
   try {
     const token = await currentUser.getIdToken();
     const res = await fetch(API + path, {
@@ -1393,6 +1437,7 @@ async function apiCall(path, method='GET', body=null) {
     if (!res.ok) { const t = await res.text(); console.error(path, res.status, t); return null; }
     return await res.json();
   } catch(e) { console.error('API error:', path, e); return null; }
+  finally { if (wakeTimer) clearTimeout(wakeTimer); }
 }
 function toast(msg, type='p') {
   const t = document.getElementById('toast');
@@ -1506,11 +1551,70 @@ async function enterApp(user) {
   if (typeof initPresence === 'function') initPresence(user);
   loadHome();
   loadActivityFeed();
+  loadChallenges();
   loadSavedAccentTheme();
   requestPushPermission();
   await loadNotifications();
   if (typeof loadChatList === 'function') loadChatList();
+  checkSharedProfileParam();
   toast('Welcome, ' + name.split(' ')[0] + '! 👋', 'p');
+}
+
+function checkSharedProfileParam() {
+  const uid = new URLSearchParams(window.location.search).get('uid');
+  if (uid && currentUser && uid !== currentUser.uid) {
+    openUserProfileModal(uid);
+  }
+}
+
+async function openUserProfileModal(uid) {
+  if (!uid) return;
+  const existing = document.getElementById('user-profile-modal');
+  if (existing) existing.remove();
+  const modal = document.createElement('div');
+  modal.id = 'user-profile-modal';
+  modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.58);display:flex;align-items:center;justify-content:center;z-index:9999;padding:18px;box-sizing:border-box;backdrop-filter:blur(4px)';
+  modal.innerHTML = `<div style="background:var(--card);border:1px solid var(--border2);border-radius:20px;padding:22px;width:100%;max-width:390px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow2)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h2 style="font-size:15px">Profile</h2>
+      <button class="btn-icon btn" onclick="document.getElementById('user-profile-modal').remove()"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="loading" style="padding:24px"><i class="ti ti-loader"></i> Loading profile…</div>
+  </div>`;
+  document.body.appendChild(modal);
+  modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });
+  const prof = await apiCall('/users/' + encodeURIComponent(uid));
+  const body = modal.querySelector('div');
+  if (!prof) {
+    body.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h2>Profile</h2><button class="btn-icon btn" onclick="document.getElementById('user-profile-modal').remove()"><i class="ti ti-x"></i></button></div><div class="empty-state" style="padding:20px">User not found</div>`;
+    return;
+  }
+  const pName = prof.display_name || uid;
+  const teach = (prof.skills_teach || []).map(skillName).filter(Boolean);
+  const learn = (prof.skills_learn || []).map(skillName).filter(Boolean);
+  const safePhoto = safeImgUrl(prof.photo_url);
+  const avStyle = safePhoto
+    ? `background-image:url("${safePhoto}");background-size:cover;background-position:center`
+    : `background:${avatarBg(pName)};color:#fff`;
+  body.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h2 style="font-size:15px">Student profile</h2>
+      <button class="btn-icon btn" onclick="document.getElementById('user-profile-modal').remove()"><i class="ti ti-x"></i></button>
+    </div>
+    <div style="text-align:center;margin-bottom:14px">
+      <div class="av av-xl" style="margin:0 auto 10px;${avStyle}">${safePhoto ? '' : esc(initials(pName))}</div>
+      <div style="font-size:17px;font-weight:700">${esc(pName)}</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:2px">${esc(prof.college || '')}</div>
+    </div>
+    ${prof.bio ? `<p style="font-size:12px;text-align:center;margin-bottom:12px">${esc(prof.bio)}</p>` : ''}
+    <div class="g3" style="gap:8px;margin-bottom:14px">
+      <div class="prof-stat-box"><div class="prof-stat-num" style="color:var(--t2)">${prof.rating ? prof.rating.toFixed(1)+'★' : '—'}</div><div class="prof-stat-lbl">Rating</div></div>
+      <div class="prof-stat-box"><div class="prof-stat-num" style="color:var(--p)">${prof.sessions_count || 0}</div><div class="prof-stat-lbl">Sessions</div></div>
+      <div class="prof-stat-box"><div class="prof-stat-num" style="color:var(--a)">${(prof.badges||[]).length}</div><div class="prof-stat-lbl">Badges</div></div>
+    </div>
+    ${teach.length ? `<div class="fl">Can teach</div><div class="tag-row" style="margin-bottom:10px">${teach.map(s=>`<span class="pill pt">${esc(s)}</span>`).join('')}</div>` : ''}
+    ${learn.length ? `<div class="fl">Wants to learn</div><div class="tag-row" style="margin-bottom:14px">${learn.map(s=>`<span class="pill pa">${esc(s)}</span>`).join('')}</div>` : ''}
+    ${uid !== currentUser?.uid ? `<button class="btn btn-p" style="width:100%;justify-content:center" data-uid="${esc(uid)}" data-name="${esc(pName)}" onclick="connectUser(this.dataset.uid,this.dataset.name,this)"><i class="ti ti-arrows-exchange"></i>Connect</button>` : ''}`;
 }
 
 // ── LOAD HOME ────────────────────────────────────────────────
@@ -1536,9 +1640,16 @@ async function loadHome() {
   // Top matches
   const matches = await apiCall('/matches/suggested');
   renderHomeMatches(matches);
-  // Today's session
+  // Today's session + streak badge
   const sessions = await apiCall('/sessions/');
+  cachedSessions = sessions || [];
   renderHomeSession(sessions);
+  const streakEl = document.getElementById('streak-badge');
+  if (streakEl) {
+    const streak = calculateStreak(sessions || []);
+    streakEl.textContent = `🔥 ${streak} wk streak`;
+    streakEl.style.display = streak > 0 ? 'inline-flex' : 'none';
+  }
   // Matches count for stats
   if (matches && matches.length > 0) {
     document.getElementById('home-stats').style.display = 'grid';
@@ -1651,18 +1762,40 @@ function renderHomeSession(sessions) {
 async function loadDiscover() {
   const grid = document.getElementById('disc-grid');
   grid.innerHTML = '<div class="loading"><i class="ti ti-loader"></i> Loading users…</div>';
-  const users = await apiCall('/users/');
+  const users = await apiCall('/users/?limit=100');
   if (!users || users.length === 0) {
     grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><i class="ti ti-users"></i>No other users yet.<br>Invite friends to join!</div>';
     return;
   }
   allUsers = users.filter(u => u.uid !== currentUser.uid);
-  renderDiscover(allUsers);
+  populateDiscoverFilters();
+  filterDiscover();
+}
+function populateDiscoverFilters() {
+  const skillSel = document.getElementById('dfilter-skill');
+  const collegeSel = document.getElementById('dfilter-college');
+  if (skillSel) {
+    const prev = skillSel.value;
+    const skills = new Set();
+    allUsers.forEach(u => {
+      (u.skills_teach || []).forEach(s => { const n = skillName(s); if (n) skills.add(n); });
+    });
+    skillSel.innerHTML = '<option value="">All skills</option>' +
+      [...skills].sort().map(s => `<option value="${esc(s.toLowerCase())}">${esc(s)}</option>`).join('');
+    skillSel.value = prev;
+  }
+  if (collegeSel) {
+    const prev = collegeSel.value;
+    const colleges = [...new Set(allUsers.map(u => (u.college || '').trim()).filter(Boolean))].sort();
+    collegeSel.innerHTML = '<option value="">All colleges</option>' +
+      colleges.map(c => `<option value="${esc(c.toLowerCase())}">${esc(c)}</option>`).join('');
+    collegeSel.value = prev;
+  }
 }
 function renderDiscover(list) {
   const g = document.getElementById('disc-grid');
   if (!list || list.length === 0) {
-    g.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><i class="ti ti-search-off"></i>No users match your search.</div>';
+    g.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><i class="ti ti-search-off"></i>No users match your filters.</div>';
     return;
   }
   g.innerHTML = list.map(u => {
@@ -1670,17 +1803,17 @@ function renderDiscover(list) {
     const ini = initials(name);
     const bg = avatarBg(name);
     const teach = (u.skills_teach || [])
-    .map(s => typeof s === 'object' ? s.skill : s)
-    .slice(0,2)
-    .join(', ') || '—';
-
-  const learn = (u.skills_learn || [])
-    .map(s => typeof s === 'object' ? s.skill : s)
-    .slice(0,2)
-    .join(', ') || '—';
+      .map(s => typeof s === 'object' ? s.skill : s)
+      .slice(0,2)
+      .join(', ') || '—';
+    const learn = (u.skills_learn || [])
+      .map(s => typeof s === 'object' ? s.skill : s)
+      .slice(0,2)
+      .join(', ') || '—';
     const rating = u.rating ? u.rating.toFixed(1) : '—';
     const sessions = u.sessions_count || 0;
-    return `<div class="gc" style="cursor:default;transition:border-color .2s"
+    return `<div class="gc" style="cursor:pointer;transition:border-color .2s"
+        data-uid="${esc(u.uid)}" onclick="if(!event.target.closest('button'))openUserProfileModal(this.dataset.uid)"
         onmouseover="this.style.borderColor='var(--p)'" onmouseout="this.style.borderColor=''">
       <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:10px">
         <div class="av av-md" style="background:${bg};color:#fff">${esc(ini)}</div>
@@ -1704,18 +1837,30 @@ function renderDiscover(list) {
       <div style="display:flex;gap:6px">
         <button class="btn btn-p btn-sm connect-btn" style="flex:1" data-uid="${esc(u.uid)}" data-name="${esc(name)}" onclick="connectUser(this.dataset.uid,this.dataset.name,this)">
           <i class="ti ti-arrows-exchange"></i>Connect</button>
+        <button class="btn btn-o btn-sm" data-uid="${esc(u.uid)}" onclick="openUserProfileModal(this.dataset.uid)" title="View profile">
+          <i class="ti ti-user"></i></button>
       </div>
     </div>`;
   }).join('');
 }
 function filterDiscover() {
-  const q = (document.getElementById('dsearch')?.value||'').toLowerCase();
-  const filtered = allUsers.filter(u =>
-    (u.display_name||'').toLowerCase().includes(q) ||
-    (u.college||'').toLowerCase().includes(q) ||
-    (u.skills_teach||[]).map(skillName).join(' ').toLowerCase().includes(q) ||
-    (u.skills_learn||[]).map(skillName).join(' ').toLowerCase().includes(q)
-  );
+  const q = (document.getElementById('dsearch')?.value||'').toLowerCase().trim();
+  const skillF = (document.getElementById('dfilter-skill')?.value||'').toLowerCase();
+  const collegeF = (document.getElementById('dfilter-college')?.value||'').toLowerCase();
+  const minRating = parseFloat(document.getElementById('dfilter-rating')?.value||'0') || 0;
+  const filtered = allUsers.filter(u => {
+    const teachNames = (u.skills_teach||[]).map(skillName).map(s => s.toLowerCase());
+    const learnNames = (u.skills_learn||[]).map(skillName).map(s => s.toLowerCase());
+    const matchQ = !q ||
+      (u.display_name||'').toLowerCase().includes(q) ||
+      (u.college||'').toLowerCase().includes(q) ||
+      teachNames.join(' ').includes(q) ||
+      learnNames.join(' ').includes(q);
+    const matchSkill = !skillF || teachNames.includes(skillF);
+    const matchCollege = !collegeF || (u.college||'').trim().toLowerCase() === collegeF;
+    const matchRating = (u.rating || 0) >= minRating;
+    return matchQ && matchSkill && matchCollege && matchRating;
+  });
   renderDiscover(filtered);
 }
 async function connectUser(uid, name, btn) {
@@ -1748,46 +1893,167 @@ async function connectUser(uid, name, btn) {
     }
 }
 
-// ── MATCHES ──────────────────────────────────────────────────
+// ── MATCHES (Suggested / Pending / Connected tabs) ───────────
+let activeMatchTab = 'suggested';
+let cachedSuggested = [];
+let cachedAllMatches = [];
+
+function setMatchTab(tab) {
+  activeMatchTab = tab;
+  document.querySelectorAll('.mtab').forEach(b => b.classList.toggle('active', b.dataset.mtab === tab));
+  renderMatchesTab();
+}
+
+async function openChatWithPartner(partnerUid, partnerName) {
+  if (!currentUser || !partnerUid) return;
+  const chatId = [currentUser.uid, partnerUid].sort().join('__');
+  goto('chat');
+  setTimeout(() => {
+    openChat(chatId, partnerName || 'Partner', partnerUid);
+  }, 150);
+}
+
+async function scheduleWithPartner(partnerUid) {
+  goto('schedule');
+  const form = document.getElementById('ns-form');
+  if (form && form.style.display === 'none') {
+    await toggleNS();
+  }
+  const sel = document.getElementById('ns-partner');
+  if (sel && partnerUid) sel.value = partnerUid;
+}
+
 async function loadMatches() {
   const el = document.getElementById('match-list');
   el.innerHTML = '<div class="loading"><i class="ti ti-loader"></i> Loading matches…</div>';
-  const matches = await apiCall('/matches/suggested');
-  if (!matches || matches.length === 0) {
-    el.innerHTML = '<div class="empty-state"><i class="ti ti-users"></i>No matches yet.<br>Add skills to your profile to get matched!</div>';
+  const [suggested, allMatches] = await Promise.all([
+    apiCall('/matches/suggested'),
+    apiCall('/matches/')
+  ]);
+  cachedSuggested = suggested || [];
+  cachedAllMatches = allMatches || [];
+
+  const incomingPending = cachedAllMatches.filter(m => m.status === 'pending' && m.sender_uid && m.sender_uid !== currentUser?.uid);
+  const connected = cachedAllMatches.filter(m => m.status === 'accepted' || m.status === 'active');
+
+  const pBadge = document.getElementById('mtab-pending-cnt');
+  if (pBadge) {
+    pBadge.textContent = incomingPending.length;
+    pBadge.style.display = incomingPending.length ? 'inline-flex' : 'none';
+  }
+  const cBadge = document.getElementById('mtab-conn-cnt');
+  if (cBadge) {
+    cBadge.textContent = connected.length;
+    cBadge.style.display = connected.length ? 'inline-flex' : 'none';
+  }
+  renderMatchesTab();
+}
+
+function renderMatchesTab() {
+  const el = document.getElementById('match-list');
+  if (!el) return;
+
+  if (activeMatchTab === 'suggested') {
+    const statusByUid = {};
+    cachedAllMatches.forEach(m => { statusByUid[m.partner_uid] = m.status; });
+    if (!cachedSuggested.length) {
+      el.innerHTML = '<div class="empty-state"><i class="ti ti-users"></i>No suggested matches yet.<br>Add skills to your profile to get matched!</div>';
+      return;
+    }
+    el.innerHTML = cachedSuggested.map(u => {
+      const name = u.display_name || u.uid;
+      const pct = u.match_pct || 0;
+      const teach = (u.skills_teach || []).map(skillName).slice(0,2).join(', ') || '—';
+      const learn = (u.skills_learn || []).map(skillName).slice(0,2).join(', ') || '—';
+      const rating = u.rating ? u.rating.toFixed(1)+'★' : '—';
+      const st = statusByUid[u.uid];
+      let actionHtml = `<button class="btn btn-p btn-sm" data-uid="${esc(u.uid)}" data-name="${esc(name)}" onclick="connectUser(this.dataset.uid,this.dataset.name,this)"><i class="ti ti-check"></i>Connect</button>`;
+      if (st === 'accepted' || st === 'active') {
+        actionHtml = `<button class="btn btn-t btn-sm" data-uid="${esc(u.uid)}" data-name="${esc(name)}" onclick="openChatWithPartner(this.dataset.uid,this.dataset.name)"><i class="ti ti-message-2"></i>Chat</button>`;
+      } else if (st === 'pending') {
+        actionHtml = `<span class="pill pa">Pending</span>`;
+      }
+      return `<div class="gc" style="display:flex;gap:12px;align-items:center">
+        <div class="av av-md" style="background:${avatarBg(name)};color:#fff;cursor:pointer" data-uid="${esc(u.uid)}" onclick="openUserProfileModal(this.dataset.uid)">${esc(initials(name))}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:600;font-size:13px;margin-bottom:2px;cursor:pointer" data-uid="${esc(u.uid)}" onclick="openUserProfileModal(this.dataset.uid)">${esc(name)}</div>
+          <div style="font-size:11px;color:var(--text3);margin-bottom:5px">${esc(u.college||'')} · ${rating} · ${u.sessions_count||0} sessions</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap">
+            <span class="pill pb" style="font-size:9px">${esc(teach)}</span>
+            <i class="ti ti-arrows-exchange" style="color:var(--text4);font-size:10px"></i>
+            <span class="pill pp" style="font-size:9px">${esc(learn)}</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:7px">
+          <div class="mring ${pct>=85?'mring-hi':'mring-md'}" style="width:40px;height:40px;font-size:12px">${pct}%</div>
+          <div style="display:flex;gap:5px">${actionHtml}</div>
+        </div>
+      </div>`;
+    }).join('');
     return;
   }
-  el.innerHTML = matches.map(u => {
-    const name = u.display_name || u.uid;
-    const ini = initials(name);
-    const bg = avatarBg(name);
-    const pct = u.match_pct || 0;
-    const teach = (u.skills_teach || [])
-    .map(s => typeof s === 'object' ? s.skill : s)
-    .slice(0,2)
-    .join(', ') || '—';
 
-  const learn = (u.skills_learn || [])
-    .map(s => typeof s === 'object' ? s.skill : s)
-    .slice(0,2)
-    .join(', ') || '—';
-    const rating = u.rating ? u.rating.toFixed(1)+'★' : '—';
-    return `<div class="gc" style="display:flex;gap:12px;align-items:center">
-      <div class="av av-md" style="background:${bg};color:#fff">${esc(ini)}</div>
-      <div style="flex:1">
-        <div style="font-weight:600;font-size:13px;margin-bottom:2px">${esc(name)}</div>
-        <div style="font-size:11px;color:var(--text3);margin-bottom:5px">${esc(u.college||'')} · ${rating} · ${u.sessions_count||0} sessions</div>
-        <div style="display:flex;gap:5px;flex-wrap:wrap">
-          <span class="pill pb" style="font-size:9px">${esc(teach)}</span>
-          <i class="ti ti-arrows-exchange" style="color:var(--text4);font-size:10px"></i>
-          <span class="pill pp" style="font-size:9px">${esc(learn)}</span>
-        </div>
+  if (activeMatchTab === 'pending') {
+    const incoming = cachedAllMatches.filter(m => m.status === 'pending' && m.sender_uid && m.sender_uid !== currentUser?.uid);
+    const sent = cachedAllMatches.filter(m => m.status === 'pending' && m.sender_uid === currentUser?.uid);
+    if (!incoming.length && !sent.length) {
+      el.innerHTML = '<div class="empty-state"><i class="ti ti-clock"></i>No pending requests right now.</div>';
+      return;
+    }
+    let html = '';
+    if (incoming.length) {
+      html += `<div class="sec-float">Incoming requests (${incoming.length})</div>`;
+      html += incoming.map(m => {
+        const name = m.partner_name || m.partner_uid;
+        return `<div class="gc" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <div class="av av-md" style="background:${avatarBg(name)};color:#fff">${esc(initials(name))}</div>
+          <div style="flex:1;min-width:140px">
+            <div style="font-weight:600;font-size:13px">${esc(name)}</div>
+            <div style="font-size:11px;color:var(--text3)">${esc(m.partner_college||'')} · ${m.match_pct||0}% match</div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-t btn-sm" data-mid="${esc(m.match_id)}" onclick="acceptRequest(this.dataset.mid)"><i class="ti ti-check"></i>Accept</button>
+            <button class="btn btn-o btn-sm" data-mid="${esc(m.match_id)}" onclick="rejectRequest(this.dataset.mid).then(()=>loadMatches())">Reject</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+    if (sent.length) {
+      html += `<div class="sec-float" style="margin-top:8px">Sent requests (${sent.length})</div>`;
+      html += sent.map(m => {
+        const name = m.partner_name || m.partner_uid;
+        return `<div class="gc" style="display:flex;gap:12px;align-items:center">
+          <div class="av av-md" style="background:${avatarBg(name)};color:#fff">${esc(initials(name))}</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:600;font-size:13px">${esc(name)}</div>
+            <div style="font-size:11px;color:var(--text3)">${esc(m.partner_college||'')} · ${m.match_pct||0}% match</div>
+          </div>
+          <span class="pill pa">Awaiting reply</span>
+        </div>`;
+      }).join('');
+    }
+    el.innerHTML = html;
+    return;
+  }
+
+  // Connected tab
+  const connected = cachedAllMatches.filter(m => m.status === 'accepted' || m.status === 'active');
+  if (!connected.length) {
+    el.innerHTML = '<div class="empty-state"><i class="ti ti-friends"></i>No connections yet.<br>Send a request from Suggested or Discover!</div>';
+    return;
+  }
+  el.innerHTML = connected.map(m => {
+    const name = m.partner_name || m.partner_uid;
+    const teach = (m.partner_skills_teach || []).map(skillName).slice(0,2).join(', ') || '—';
+    return `<div class="gc" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <div class="av av-md" style="background:${avatarBg(name)};color:#fff;cursor:pointer" data-uid="${esc(m.partner_uid)}" onclick="openUserProfileModal(this.dataset.uid)">${esc(initials(name))}</div>
+      <div style="flex:1;min-width:140px">
+        <div style="font-weight:600;font-size:13px">${esc(name)}</div>
+        <div style="font-size:11px;color:var(--text3)">${esc(m.partner_college||'')} · Teaches ${esc(teach)}</div>
       </div>
-      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:7px">
-        <div class="mring ${pct>=85?'mring-hi':'mring-md'}" style="width:40px;height:40px;font-size:12px">${pct}%</div>
-        <div style="display:flex;gap:5px">
-          <button class="btn btn-p btn-sm" data-uid="${esc(u.uid)}" data-name="${esc(name)}" onclick="connectUser(this.dataset.uid,this.dataset.name,this)"><i class="ti ti-check"></i>Connect</button>
-        </div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-t btn-sm" data-uid="${esc(m.partner_uid)}" data-name="${esc(name)}" onclick="openChatWithPartner(this.dataset.uid,this.dataset.name)"><i class="ti ti-message-2"></i>Chat</button>
+        <button class="btn btn-o btn-sm" data-uid="${esc(m.partner_uid)}" onclick="scheduleWithPartner(this.dataset.uid)"><i class="ti ti-calendar-plus"></i>Schedule</button>
       </div>
     </div>`;
   }).join('');
@@ -1812,22 +2078,52 @@ async function loadSessions() {
     const time = d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
     const isToday = d.toDateString() === now.toDateString();
     const isPast = d < now;
+    const isUpcoming = s.status === 'upcoming';
+    const isCancelled = s.status === 'cancelled';
     const meetHref = safeUrl(s.meet_link);
     const canReview = isPast || s.status === 'completed';
-    const label = s.status === 'completed' ? 'Completed' : s.status === 'cancelled' ? 'Cancelled' : isToday ? 'Today' : isPast ? 'Past' : d.toLocaleDateString([],{weekday:'short'});
+    const label = s.status === 'completed' ? 'Completed' : isCancelled ? 'Cancelled' : isToday ? 'Today' : isPast ? 'Past' : d.toLocaleDateString([],{weekday:'short'});
     return `<div class="sess">
       <div class="sess-t"><div class="smo">${mo}</div><div class="sd">${day}</div><div style="font-size:9px;color:var(--text4);margin-top:1px">${esc(time)}</div></div>
       <div style="flex:1;min-width:0">
         <div style="font-size:12px;font-weight:600;margin-bottom:2px">${esc(s.topic||'Session')}</div>
         <div style="font-size:10px;color:var(--text3);margin-bottom:5px">${esc(s.partner_name ? 'with ' + s.partner_name + ' · ' : '')}${esc(s.duration||'60 minutes')}</div>
         <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
-          <span class="pill ${isToday&&s.status!=='cancelled'?'pt':'pgr'}" style="font-size:9px">${esc(label)}</span>
-          ${meetHref&&!isPast&&s.status!=='cancelled'?`<a href="${meetHref}" target="_blank" rel="noopener noreferrer" class="btn btn-t btn-sm" style="font-size:10px;padding:3px 8px"><i class="ti ti-video"></i>Join</a>`:''}
-          ${canReview&&s.partner_uid&&s.status!=='cancelled'?`<button class="btn btn-o btn-sm" style="font-size:10px;padding:3px 8px" data-sid="${esc(s.session_id)}" data-puid="${esc(s.partner_uid)}" data-pname="${esc(s.partner_name||'Partner')}" onclick="openReviewModal(this.dataset.sid,this.dataset.puid,this.dataset.pname)"><i class="ti ti-star"></i>Review</button>`:''}
+          <span class="pill ${s.status==='completed'?'pt':isCancelled?'pr':isToday?'pt':'pgr'}" style="font-size:9px">${esc(label)}</span>
+          ${meetHref&&!isPast&&!isCancelled?`<a href="${meetHref}" target="_blank" rel="noopener noreferrer" class="btn btn-t btn-sm" style="font-size:10px;padding:3px 8px"><i class="ti ti-video"></i>Join</a>`:''}
+          ${isUpcoming?`<button class="btn btn-o btn-sm" style="font-size:10px;padding:3px 8px" data-sid="${esc(s.session_id)}" onclick="markSessionComplete(this.dataset.sid)"><i class="ti ti-check"></i>Done</button>`:''}
+          ${isUpcoming?`<button class="btn btn-o btn-sm" style="font-size:10px;padding:3px 8px" data-sid="${esc(s.session_id)}" data-link="${esc(s.meet_link||'')}" onclick="editSessionLink(this.dataset.sid,this.dataset.link)"><i class="ti ti-link"></i>Link</button>`:''}
+          ${isUpcoming&&!isPast?`<button class="btn btn-o btn-sm" style="font-size:10px;padding:3px 8px;color:var(--r)" data-sid="${esc(s.session_id)}" onclick="cancelSession(this.dataset.sid)"><i class="ti ti-x"></i>Cancel</button>`:''}
+          ${canReview&&s.partner_uid&&!isCancelled?`<button class="btn btn-o btn-sm" style="font-size:10px;padding:3px 8px" data-sid="${esc(s.session_id)}" data-puid="${esc(s.partner_uid)}" data-pname="${esc(s.partner_name||'Partner')}" onclick="openReviewModal(this.dataset.sid,this.dataset.puid,this.dataset.pname)"><i class="ti ti-star"></i>Review</button>`:''}
         </div>
       </div>
     </div>`;
   }).join('');
+}
+
+async function markSessionComplete(sessionId) {
+  const res = await apiCall(`/sessions/${encodeURIComponent(sessionId)}`, 'PATCH', { status: 'completed' });
+  if (res) { toast('Session marked completed! ✅', 't'); loadSessions(); loadChallenges(); }
+  else toast('Failed to update session', 'a');
+}
+
+async function cancelSession(sessionId) {
+  const res = await apiCall(`/sessions/${encodeURIComponent(sessionId)}`, 'PATCH', { status: 'cancelled' });
+  if (res) { toast('Session cancelled', 'p'); loadSessions(); loadChallenges(); }
+  else toast('Failed to cancel session', 'a');
+}
+
+async function editSessionLink(sessionId, currentLink) {
+  const link = prompt('Enter Google Meet / Zoom link (https://...):', currentLink || '');
+  if (link === null) return;
+  const trimmed = link.trim();
+  if (trimmed && !/^https?:\/\//i.test(trimmed)) {
+    toast('Link must start with http:// or https://', 'a');
+    return;
+  }
+  const res = await apiCall(`/sessions/${encodeURIComponent(sessionId)}`, 'PATCH', { meet_link: trimmed || null });
+  if (res) { toast('Meeting link updated! 🔗', 't'); loadSessions(); }
+  else toast('Failed to update link', 'a');
 }
 function openReviewModal(sessionId, partnerUid, partnerName) {
   const existing = document.getElementById('review-modal');
@@ -2713,31 +3009,6 @@ if('serviceWorker'in navigator){window.addEventListener('load',()=>{navigator.se
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;const btn=document.createElement('button');btn.className='btn btn-p btn-sm';btn.style.cssText='position:fixed;bottom:80px;right:18px;z-index:999;box-shadow:var(--shadow2)';btn.innerHTML='<i class="ti ti-download"></i>Install App';btn.id='pwa-install-btn';btn.onclick=async()=>{deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;btn.remove();};document.body.appendChild(btn);});
 
-// ── NAV SEARCH ───────────────────────────────────────────────
-let navSearchTimeout=null;
-function toggleNavSearch(){const wrap=document.getElementById('nav-search-wrap');const isVisible=wrap.style.display==='flex';wrap.style.display=isVisible?'none':'flex';if(!isVisible)setTimeout(()=>document.getElementById('nav-search-input').focus(),50);}
-function closeNavSearch(){document.getElementById('nav-search-wrap').style.display='none';document.getElementById('nav-search-results').style.display='none';document.getElementById('nav-search-input').value='';}
-async function navSearch(q){
-  clearTimeout(navSearchTimeout);
-  const res=document.getElementById('nav-search-results');
-  if(!q.trim()){res.style.display='none';return;}
-  navSearchTimeout=setTimeout(async()=>{
-    const users=await apiCall('/users/?search='+encodeURIComponent(q));
-    res.style.display='block';
-    if(!users||users.length===0){res.innerHTML='<div style="padding:12px;font-size:12px;color:var(--text3);text-align:center">No users found</div>';return;}
-    res.innerHTML=users.slice(0,5).map(u=>{
-      const name=u.display_name||u.uid;const ini=initials(name);const bg=avatarBg(name);
-      return`<div style="display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;cursor:pointer"
-        onmouseover="this.style.background='var(--glass2)'" onmouseout="this.style.background=''">
-        <div class="av av-sm" style="background:${bg};color:#fff">${ini}</div>
-        <div style="flex:1"><div style="font-size:12px;font-weight:600">${name}</div><div style="font-size:10px;color:var(--text3)">${u.college||''}</div></div>
-        <button class="btn btn-p btn-sm" style="font-size:10px;padding:3px 8px" onclick="connectUser('${u.uid}','${name}');closeNavSearch()">Connect</button>
-      </div>`;
-    }).join('');
-  },300);
-}
-document.addEventListener('click',e=>{const wrap=document.getElementById('nav-search-wrap');if(wrap&&wrap.style.display==='flex'&&!wrap.contains(e.target)&&!e.target.closest('.btn-icon'))closeNavSearch();});
-
 // ── WEEKLY CHALLENGES ────────────────────────────────────────
 async function loadChallenges(){
   const [sessions,matches]=await Promise.all([apiCall('/sessions/'),apiCall('/matches/')]);
@@ -2840,7 +3111,6 @@ async function loadNotifications() {
     `;
 
     const matches = await apiCall("/matches/");
-    console.log(matches);
 
     if (!matches) {
         panel.innerHTML = `
@@ -2851,13 +3121,9 @@ async function loadNotifications() {
         return;
     }
 
-    console.log("Matches:", matches);
-
-const pending = matches.filter(m => 
+const pending = matches.filter(m =>
   m.status === 'pending' && m.sender_uid && m.sender_uid !== currentUser.uid
 );
-
-console.log("Pending:", pending);
 
     dot.style.display = pending.length ? "block" : "none";
 

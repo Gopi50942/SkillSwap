@@ -84,6 +84,16 @@ async def serve_sw():
         return FileResponse(f, media_type="application/javascript")
     return HTMLResponse(status_code=404, content="Not found")
 
+
+@app.get("/icons/{filename}")
+async def serve_icon(filename: str):
+    if "/" in filename or "\\" in filename or ".." in filename:
+        return HTMLResponse(status_code=400, content="Invalid filename")
+    f = FRONTEND_DIR / "icons" / filename
+    if f.exists() and f.suffix.lower() == ".png":
+        return FileResponse(f, media_type="image/png")
+    return HTMLResponse(status_code=404, content="Not found")
+
 # ── API Routes ───────────────────────────────────────────────
 app.include_router(users.router,       prefix="/api/v1")
 app.include_router(matches.router,     prefix="/api/v1")

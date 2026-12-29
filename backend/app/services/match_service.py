@@ -52,12 +52,14 @@ async def get_suggested_matches(uid: str) -> list[SuggestedMatch]:
     # (Firestore array_contains_any on skillsLearn was case-sensitive and checked
     #  users wanting to learn the same skill rather than users who can teach it.)
     my_learn = [_skill_name(s) for s in me.get("skillsLearn", []) if _skill_name(s)]
+    match_limit = get_settings().match_limit
+    scan_cap = max(match_limit * 10, 200)
     if my_learn or me.get("skillsTeach"):
-        snaps = list(_fs().collection("users").stream())
+        snaps = list(_fs().collection("users").limit(scan_cap).stream())
     else:
         snaps = list(_fs().collection("users")
                      .order_by("sessionsCount", direction="DESCENDING")
-                     .limit(get_settings().match_limit + 1).stream())
+                     .limit(match_limit + 1).stream())
 
     results = []
     for snap in snaps:

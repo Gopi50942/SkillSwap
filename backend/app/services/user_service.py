@@ -119,5 +119,10 @@ async def remove_learn_skill(uid: str, skill: str) -> UserProfile:
     return await get_user_profile(uid)
 
 
-async def get_all_users() -> list[UserProfile]:
-    return [_to_profile(s.id, s.to_dict()) for s in _fs().collection("users").stream()]
+async def get_all_users(limit: int = 100, offset: int = 0) -> list[UserProfile]:
+    safe_limit = max(1, min(limit, 200))
+    safe_offset = max(0, offset)
+    query = _fs().collection("users").limit(safe_limit)
+    if safe_offset:
+        query = query.offset(safe_offset)
+    return [_to_profile(s.id, s.to_dict() or {}) for s in query.stream()]
