@@ -515,86 +515,83 @@ body.light .wa-reply-quote{background:rgba(0,0,0,0.06)}
 .prof-stat-lbl { font-size: 9.5px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: .4px; margin-top: 2px; }
 .profile-action-btns { display: flex; flex-wrap: wrap; gap: 6px; }
 .auth-screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:100;
-  overflow-y:auto;padding:24px 16px;-webkit-overflow-scrolling:touch;
-  background:linear-gradient(145deg,var(--bg-a),var(--bg-b) 55%,var(--bg-c))}
-.auth-screen::before{content:'';position:absolute;inset:0;pointer-events:none}
-.auth-theme-btn{position:fixed;top:16px;right:16px;z-index:120;display:inline-flex;align-items:center;gap:6px;
-  padding:7px 12px;border-radius:100px;background:var(--glass2);border:1px solid var(--border2);
-  color:var(--text2);font-size:11.5px;font-weight:600;cursor:pointer;font-family:var(--font);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow);transition:all .2s}
-.auth-theme-btn:hover{border-color:var(--p);color:var(--text);transform:translateY(-1px)}
-.auth-shell{display:grid;grid-template-columns:1.05fr 0.95fr;width:920px;max-width:100%;margin:auto;
-  border-radius:28px;overflow:hidden;border:1px solid var(--border2);
-  background:var(--card);box-shadow:0 30px 70px -18px rgba(0,0,0,0.48),var(--glass-specular);
-  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);position:relative;z-index:1}
-body.light .auth-shell{background:rgba(255,255,255,0.88);border-color:rgba(255,255,255,0.95);
-  box-shadow:0 24px 60px -18px rgba(45,65,120,0.22),inset 0 1px 0 #fff}
-.auth-showcase{padding:40px 36px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;
-  background:linear-gradient(155deg,rgba(88,86,214,0.22) 0%,rgba(52,199,89,0.12) 100%);
-  border-right:1px solid var(--border)}
-body.light .auth-showcase{background:linear-gradient(155deg,rgba(88,86,214,0.10) 0%,rgba(52,199,89,0.09) 100%);
-  border-right:1px solid rgba(190,205,230,0.55)}
-.auth-brand-row{display:flex;align-items:center;gap:11px;margin-bottom:28px}
-.auth-brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--p),var(--t2));
-  display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px var(--p3);flex-shrink:0}
-.auth-brand-name{font-size:20px;font-weight:800;letter-spacing:-.4px;color:var(--text)}
-.auth-hero-title{font-size:32px;font-weight:800;line-height:1.15;letter-spacing:-.7px;color:var(--text);margin-bottom:12px}
-.auth-hero-sub{font-size:13.5px;line-height:1.6;color:var(--text2);max-width:340px;margin-bottom:26px}
-.auth-feat-list{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
-.auth-feat{display:flex;align-items:flex-start;gap:12px;padding:11px 13px;border-radius:14px;
-  background:rgba(255,255,255,0.06);border:1px solid var(--border)}
-body.light .auth-feat{background:rgba(255,255,255,0.72);border-color:rgba(205,218,238,0.65)}
-.auth-feat-ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
-  font-size:16px;flex-shrink:0}
-.auth-feat-t{font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:1px}
-.auth-feat-d{font-size:11.5px;color:var(--text3);line-height:1.4}
-.auth-trust-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:11px;font-weight:600;color:var(--text3);
-  padding-top:16px;border-top:1px solid var(--border)}
-.auth-trust-dot{width:4px;height:4px;border-radius:50%;background:var(--t)}
-.auth-card{padding:36px 34px;width:100%;max-width:100%;display:flex;flex-direction:column;justify-content:center;position:relative}
-.auth-mobile-brand{display:none;text-align:center;margin-bottom:18px}
-.auth-form-title{font-size:21px;font-weight:800;letter-spacing:-.4px;color:var(--text);margin-bottom:3px}
-.auth-form-sub{font-size:12px;color:var(--text3);margin-bottom:18px}
-.atab-row{display:flex;background:rgba(0,0,0,0.18);border:1px solid var(--border);border-radius:12px;padding:4px;margin-bottom:18px;gap:4px}
-body.light .atab-row{background:rgba(220,230,245,0.65)}
-.atab{flex:1;padding:8px;text-align:center;border-radius:9px;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--text3);transition:all .2s;user-select:none}
-.atab:hover{color:var(--text)}
-.atab.active{background:var(--p);color:#fff;box-shadow:0 4px 12px var(--p3)}
+  overflow-y:auto;padding:24px 16px;-webkit-overflow-scrolling:touch;background:#0c0d10}
+body.light .auth-screen{background:#f5f6f8}
+.auth-screen::before{display:none!important}
+.auth-theme-btn{position:fixed;top:18px;right:18px;z-index:120;display:inline-flex;align-items:center;gap:6px;
+  padding:6px 11px;border-radius:8px;background:#16181d;border:1px solid #262932;
+  color:#a1a1aa;font-size:12px;font-weight:500;cursor:pointer;font-family:var(--font);transition:border-color .15s,color .15s}
+.auth-theme-btn:hover{border-color:#3f4452;color:#f4f4f5}
+body.light .auth-theme-btn{background:#fff;border-color:#e2e5ea;color:#525866}
+body.light .auth-theme-btn:hover{border-color:#cbd1dc;color:#111827}
+.auth-shell{width:388px;max-width:100%;margin:auto;position:relative;z-index:1}
+.auth-card{background:#13151a;border:1px solid #23262f;border-radius:16px;padding:30px 28px;
+  box-shadow:0 16px 40px rgba(0,0,0,0.45)}
+body.light .auth-card{background:#ffffff;border-color:#e4e7ec;
+  box-shadow:0 8px 30px rgba(16,24,40,0.06)}
+.auth-brand{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:20px}
+.auth-brand-mark{width:30px;height:30px;border-radius:8px;background:#f4f4f5;color:#0c0d10;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0}
+body.light .auth-brand-mark{background:#111827;color:#ffffff}
+.auth-brand-name{font-size:17px;font-weight:700;letter-spacing:-.35px;color:#f4f4f5}
+body.light .auth-brand-name{color:#111827}
+.auth-form-title{font-size:20px;font-weight:600;letter-spacing:-.35px;color:#f4f4f5;text-align:center;margin-bottom:4px}
+body.light .auth-form-title{color:#111827}
+.auth-form-sub{font-size:12.5px;color:#8e939e;text-align:center;margin-bottom:20px}
+body.light .auth-form-sub{color:#667085}
+.auth-google-btn{width:100%;height:40px;justify-content:center;gap:9px;font-size:13px;font-weight:500;border-radius:9px;
+  background:#1c1f26;color:#f4f4f5;border:1px solid #2d313b;transition:background .15s,border-color .15s}
+.auth-google-btn:hover{background:#232730;border-color:#3b404d}
+body.light .auth-google-btn{background:#ffffff;color:#111827;border-color:#d5d9e2}
+body.light .auth-google-btn:hover{background:#f8f9fb;border-color:#bfc5d1}
+.auth-divider{display:flex;align-items:center;gap:10px;color:#6c727f;font-size:11.5px;margin:14px 0}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:#23262f}
+body.light .auth-divider{color:#8a92a1}
+body.light .auth-divider::before,body.light .auth-divider::after{background:#e6e9ef}
 .auth-field{display:flex;flex-direction:column;gap:5px}
+.auth-lbl{font-size:12px;font-weight:500;color:#c9cdd6}
+body.light .auth-lbl{color:#344054}
 .auth-inp-wrap{position:relative;display:flex;align-items:center}
-.auth-inp-ic{position:absolute;left:12px;color:var(--text3);font-size:15px;pointer-events:none;z-index:2}
-.auth-inp-wrap .finp{padding-left:37px;padding-right:38px;height:42px;border-radius:12px;font-size:13px}
-.auth-eye-btn{position:absolute;right:8px;width:28px;height:28px;border:none;border-radius:8px;background:transparent;
-  color:var(--text3);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .15s}
-.auth-eye-btn:hover{color:var(--text);background:var(--glass2)}
-.auth-row-meta{display:flex;justify-content:space-between;align-items:center;margin-top:-2px}
-.auth-link{font-size:11.5px;font-weight:600;color:var(--p);cursor:pointer;background:none;border:none;padding:0;font-family:var(--font)}
-.auth-link:hover{text-decoration:underline}
-.auth-submit-btn{width:100%;height:42px;justify-content:center;font-size:13px;font-weight:700;border-radius:12px;
-  background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;box-shadow:0 8px 22px var(--p3)}
-.auth-submit-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
-.auth-submit-btn:disabled{opacity:.7;cursor:wait;transform:none}
-.auth-divider{display:flex;align-items:center;gap:10px;color:var(--text3);font-size:11px;font-weight:500;margin:2px 0}
-.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border2)}
-.auth-google-btn{width:100%;height:42px;justify-content:center;gap:9px;font-size:12.5px;font-weight:600;border-radius:12px;
-  background:var(--glass2);color:var(--text);border:1px solid var(--border2);transition:all .2s}
-.auth-google-btn:hover{border-color:var(--border3);background:var(--glass3);transform:translateY(-1px)}
-body.light .auth-google-btn{background:#fff;border-color:rgba(190,205,230,0.9)}
-.auth-alert{display:none;align-items:center;gap:8px;padding:9px 12px;border-radius:11px;font-size:11.5px;font-weight:500;
-  background:var(--r3);color:var(--r);border:1px solid rgba(255,59,48,0.28)}
-.auth-alert.ok{background:var(--t3);color:var(--t2);border-color:rgba(52,199,89,0.32)}
-@media (max-width: 860px){
-  .auth-shell{grid-template-columns:1fr;max-width:420px}
-  .auth-showcase{display:none}
-  .auth-mobile-brand{display:block}
-  .auth-form-title,.auth-form-sub{text-align:center}
-  .auth-card{padding:28px 24px}
-}
+.auth-inp-wrap .auth-inp{width:100%;height:40px;padding:0 12px;border-radius:9px;font-size:13px;
+  font-family:var(--font);outline:none;background:#0e1014;color:#f4f4f5;border:1px solid #282c36;
+  transition:border-color .15s,box-shadow .15s}
+.auth-inp-wrap .auth-inp.has-eye{padding-right:38px}
+.auth-inp-wrap .auth-inp::placeholder{color:#5e6470;opacity:1}
+.auth-inp-wrap .auth-inp:focus{border-color:#687082;box-shadow:0 0 0 3px rgba(255,255,255,0.06)}
+body.light .auth-inp-wrap .auth-inp{background:#ffffff;color:#111827;border-color:#d5d9e2}
+body.light .auth-inp-wrap .auth-inp::placeholder{color:#98a2b3;opacity:1}
+body.light .auth-inp-wrap .auth-inp:focus{border-color:#111827;box-shadow:0 0 0 3px rgba(17,24,39,0.06)}
+.auth-eye-btn{position:absolute;right:6px;width:28px;height:28px;border:none;border-radius:6px;background:transparent;
+  color:#717784;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px}
+.auth-eye-btn:hover{color:#f4f4f5}
+body.light .auth-eye-btn:hover{color:#111827}
+.auth-row-meta{display:flex;justify-content:space-between;align-items:center}
+.auth-link{font-size:12px;font-weight:500;color:#a1a7b3;cursor:pointer;background:none;border:none;padding:0;font-family:var(--font)}
+.auth-link:hover{color:#f4f4f5;text-decoration:underline}
+body.light .auth-link{color:#475467}
+body.light .auth-link:hover{color:#111827}
+.auth-submit-btn{width:100%;height:40px;justify-content:center;font-size:13px;font-weight:600;border-radius:9px;
+  background:#f4f4f5;color:#0c0d10;border:none;margin-top:4px;transition:background .15s}
+.auth-submit-btn:hover{background:#e4e4e7}
+.auth-submit-btn:disabled{opacity:.65;cursor:wait}
+body.light .auth-submit-btn{background:#111827;color:#ffffff}
+body.light .auth-submit-btn:hover{background:#1f2937}
+.auth-alert{display:none;align-items:center;gap:8px;padding:9px 11px;border-radius:8px;font-size:12px;font-weight:500;
+  background:rgba(239,68,68,0.12);color:#fca5a5;border:1px solid rgba(239,68,68,0.28)}
+.auth-alert.ok{background:rgba(34,197,94,0.12);color:#86efac;border-color:rgba(34,197,94,0.28)}
+body.light .auth-alert{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
+body.light .auth-alert.ok{background:#f0fdf4;color:#15803d;border-color:#bbf7d0}
+.auth-switch-foot{margin-top:18px;text-align:center;font-size:12.5px;color:#8e939e}
+body.light .auth-switch-foot{color:#667085}
+.auth-switch-foot button{background:none;border:none;padding:0;font-family:var(--font);font-size:12.5px;
+  font-weight:600;color:#f4f4f5;cursor:pointer}
+.auth-switch-foot button:hover{text-decoration:underline}
+body.light .auth-switch-foot button{color:#111827}
 @media (max-width: 480px){
-  .auth-screen{padding:14px;align-items:flex-start}
-  .auth-shell{margin-top:42px;border-radius:24px}
-  .auth-card{padding:24px 18px}
-  .auth-theme-btn{top:10px;right:12px;padding:6px 10px;font-size:11px}
+  .auth-screen{padding:16px}
+  .auth-card{padding:26px 20px;border-radius:14px}
+  .auth-inp-wrap .auth-inp{font-size:16px}
+  .auth-theme-btn{top:12px;right:12px}
 }
 #toast{position:fixed;bottom:18px;right:18px;background:var(--glass3);backdrop-filter:var(--blur-heavy);
   border:1px solid var(--border2);border-radius:14px;padding:10px 14px;font-size:12px;font-weight:500;
@@ -921,158 +918,88 @@ body.light .auth-google-btn{background:#fff;border-color:rgba(190,205,230,0.9)}
     <span id="auth-theme-lbl">Dark</span>
   </button>
   <div class="auth-shell">
-    <!-- Left showcase panel (desktop) -->
-    <div class="auth-showcase">
-      <div>
-        <div class="auth-brand-row">
-          <div class="auth-brand-mark">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M4 8C4 5.79086 5.79086 4 8 4H16C18.2091 4 20 5.79086 20 8C20 10.2091 18.2091 12 16 12H8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-              <path d="M20 16C20 18.2091 18.2091 20 16 20H8C5.79086 20 4 18.2091 4 16C4 13.7909 5.79086 12 8 12H16" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-              <circle cx="16" cy="4" r="2.4" fill="#fff"/>
-              <circle cx="8" cy="20" r="2.4" fill="#fff"/>
-            </svg>
-          </div>
-          <div class="auth-brand-name">Skill<span class="logo-swap-txt">Swap</span><span class="logo-dot" style="width:6px;height:6px"></span></div>
-        </div>
-        <h1 class="auth-hero-title">Swap skills,<br>not money.</h1>
-        <p class="auth-hero-sub">Learn directly from students across your campus. Teach what you know, collaborate in real time, and earn verified mentor badges.</p>
-        <div class="auth-feat-list">
-          <div class="auth-feat">
-            <div class="auth-feat-ic" style="background:var(--p3);color:var(--p)"><i class="ti ti-arrows-exchange"></i></div>
-            <div>
-              <div class="auth-feat-t">Smart Skill Matching</div>
-              <div class="auth-feat-d">Automatically paired by what you teach &amp; want to learn</div>
-            </div>
-          </div>
-          <div class="auth-feat">
-            <div class="auth-feat-ic" style="background:var(--t3);color:var(--t2)"><i class="ti ti-message-2"></i></div>
-            <div>
-              <div class="auth-feat-t">Real-Time Peer Chat</div>
-              <div class="auth-feat-d">Instant messaging with replies, reactions &amp; read receipts</div>
-            </div>
-          </div>
-          <div class="auth-feat">
-            <div class="auth-feat-ic" style="background:var(--a3);color:var(--a)"><i class="ti ti-award"></i></div>
-            <div>
-              <div class="auth-feat-t">Sessions, Streaks &amp; Badges</div>
-              <div class="auth-feat-d">Schedule Google Meet sessions &amp; climb the leaderboard</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="auth-trust-row">
-        <span>100% Free for Students</span>
-        <span class="auth-trust-dot"></span>
-        <span>Verified Google Auth</span>
-        <span class="auth-trust-dot"></span>
-        <span>Mobile Ready</span>
-      </div>
-    </div>
-
-    <!-- Right form panel -->
     <div class="auth-card">
-      <div class="auth-mobile-brand">
-        <div class="auth-brand-mark" style="width:52px;height:52px;border-radius:16px;margin:0 auto 10px">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M4 8C4 5.79086 5.79086 4 8 4H16C18.2091 4 20 5.79086 20 8C20 10.2091 18.2091 12 16 12H8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M20 16C20 18.2091 18.2091 20 16 20H8C5.79086 20 4 18.2091 4 16C4 13.7909 5.79086 12 8 12H16" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-            <circle cx="16" cy="4" r="2.4" fill="#fff"/>
-            <circle cx="8" cy="20" r="2.4" fill="#fff"/>
+      <div class="auth-brand">
+        <div class="auth-brand-mark">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 8C4 5.79086 5.79086 4 8 4H16C18.2091 4 20 5.79086 20 8C20 10.2091 18.2091 12 16 12H8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M20 16C20 18.2091 18.2091 20 16 20H8C5.79086 20 4 18.2091 4 16C4 13.7909 5.79086 12 8 12H16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="16" cy="4" r="2.2" fill="currentColor"/>
+            <circle cx="8" cy="20" r="2.2" fill="currentColor"/>
           </svg>
         </div>
-        <div style="font-size:22px;font-weight:800;letter-spacing:-.4px;color:var(--text)">Skill<span class="logo-swap-txt">Swap</span><span class="logo-dot" style="width:6px;height:6px"></span></div>
-        <p style="margin-top:3px;font-size:11.5px;color:var(--text3)">Swap skills, not money.</p>
+        <span class="auth-brand-name">SkillSwap</span>
       </div>
 
-      <div id="auth-form-title" class="auth-form-title">Welcome back</div>
-      <div id="auth-form-sub" class="auth-form-sub">Sign in to continue your skill exchanges</div>
+      <div id="auth-form-title" class="auth-form-title">Sign in to SkillSwap</div>
+      <div id="auth-form-sub" class="auth-form-sub">Enter your details to continue</div>
 
-      <div class="atab-row">
-        <div class="atab active" onclick="sat('l')">Sign in</div>
-        <div class="atab" onclick="sat('r')">Create account</div>
-      </div>
+      <button type="button" class="btn auth-google-btn" onclick="doGoogleLogin()">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        Continue with Google
+      </button>
+
+      <div class="auth-divider">or</div>
 
       <form id="al" onsubmit="event.preventDefault();doLogin();" style="display:flex;flex-direction:column;gap:12px">
         <div class="auth-field">
-          <div class="fl" style="margin-bottom:0">Email</div>
+          <label class="auth-lbl" for="login-email">Email</label>
           <div class="auth-inp-wrap">
-            <i class="ti ti-mail auth-inp-ic"></i>
-            <input id="login-email" class="finp" type="email" autocomplete="email" placeholder="you@example.com">
+            <input id="login-email" class="auth-inp" type="email" autocomplete="email" placeholder="you@college.edu">
           </div>
         </div>
         <div class="auth-field">
           <div class="auth-row-meta">
-            <div class="fl" style="margin-bottom:0">Password</div>
+            <label class="auth-lbl" for="login-password">Password</label>
             <button type="button" class="auth-link" onclick="doForgotPassword()">Forgot password?</button>
           </div>
           <div class="auth-inp-wrap">
-            <i class="ti ti-lock auth-inp-ic"></i>
-            <input id="login-password" class="finp" type="password" autocomplete="current-password" placeholder="••••••••">
+            <input id="login-password" class="auth-inp has-eye" type="password" autocomplete="current-password" placeholder="Enter your password">
             <button type="button" class="auth-eye-btn" onclick="toggleAuthPwd('login-password',this)" aria-label="Show password"><i class="ti ti-eye"></i></button>
           </div>
         </div>
         <div id="login-error" class="auth-alert"></div>
-        <button id="login-submit-btn" type="submit" class="btn auth-submit-btn">
-          <i class="ti ti-login"></i>Sign in
-        </button>
-        <div class="auth-divider">or continue with</div>
-        <button type="button" class="btn auth-google-btn" onclick="doGoogleLogin()">
-          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-          </svg>
-          Google
-        </button>
+        <button id="login-submit-btn" type="submit" class="btn auth-submit-btn">Sign in</button>
       </form>
 
       <form id="ar" onsubmit="event.preventDefault();doRegister();" style="display:none;flex-direction:column;gap:11px">
         <div class="auth-field">
-          <div class="fl" style="margin-bottom:0">Full name</div>
+          <label class="auth-lbl" for="reg-name">Full name</label>
           <div class="auth-inp-wrap">
-            <i class="ti ti-user auth-inp-ic"></i>
-            <input id="reg-name" class="finp" autocomplete="name" placeholder="Your full name">
+            <input id="reg-name" class="auth-inp" autocomplete="name" placeholder="Your name">
           </div>
         </div>
         <div class="auth-field">
-          <div class="fl" style="margin-bottom:0">College</div>
+          <label class="auth-lbl" for="reg-college">College</label>
           <div class="auth-inp-wrap">
-            <i class="ti ti-school auth-inp-ic"></i>
-            <input id="reg-college" class="finp" placeholder="Your college or university">
+            <input id="reg-college" class="auth-inp" placeholder="Your college or university">
           </div>
         </div>
         <div class="auth-field">
-          <div class="fl" style="margin-bottom:0">Email</div>
+          <label class="auth-lbl" for="reg-email">Email</label>
           <div class="auth-inp-wrap">
-            <i class="ti ti-mail auth-inp-ic"></i>
-            <input id="reg-email" class="finp" type="email" autocomplete="email" placeholder="you@example.com">
+            <input id="reg-email" class="auth-inp" type="email" autocomplete="email" placeholder="you@college.edu">
           </div>
         </div>
         <div class="auth-field">
-          <div class="fl" style="margin-bottom:0">Password</div>
+          <label class="auth-lbl" for="reg-password">Password</label>
           <div class="auth-inp-wrap">
-            <i class="ti ti-lock auth-inp-ic"></i>
-            <input id="reg-password" class="finp" type="password" autocomplete="new-password" placeholder="At least 6 characters">
+            <input id="reg-password" class="auth-inp has-eye" type="password" autocomplete="new-password" placeholder="Min. 6 characters">
             <button type="button" class="auth-eye-btn" onclick="toggleAuthPwd('reg-password',this)" aria-label="Show password"><i class="ti ti-eye"></i></button>
           </div>
         </div>
         <div id="reg-error" class="auth-alert"></div>
-        <button id="reg-submit-btn" type="submit" class="btn auth-submit-btn">
-          <i class="ti ti-user-plus"></i>Create account
-        </button>
-        <div class="auth-divider">or continue with</div>
-        <button type="button" class="btn auth-google-btn" onclick="doGoogleLogin()">
-          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-          </svg>
-          Google
-        </button>
+        <button id="reg-submit-btn" type="submit" class="btn auth-submit-btn">Create account</button>
       </form>
+
+      <div id="auth-switch-foot" class="auth-switch-foot">
+        Don't have an account? <button type="button" onclick="sat('r')">Sign up</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1704,13 +1631,19 @@ document.querySelectorAll('.nt').forEach(t=>t.addEventListener('click',()=>goto(
 
 // ── AUTH TABS ────────────────────────────────────────────────
 function sat(t) {
-  document.getElementById('al').style.display = t==='l' ? 'flex' : 'none';
-  document.getElementById('ar').style.display = t==='r' ? 'flex' : 'none';
-  document.querySelectorAll('.atab').forEach((e,i)=>e.classList.toggle('active',(t==='l'?i===0:i===1)));
+  const isLogin = t === 'l';
+  document.getElementById('al').style.display = isLogin ? 'flex' : 'none';
+  document.getElementById('ar').style.display = isLogin ? 'none' : 'flex';
   const titleEl = document.getElementById('auth-form-title');
   const subEl = document.getElementById('auth-form-sub');
-  if (titleEl) titleEl.textContent = t==='l' ? 'Welcome back' : 'Create your account';
-  if (subEl) subEl.textContent = t==='l' ? 'Sign in to continue your skill exchanges' : 'Join SkillSwap free and start learning with peers';
+  const footEl = document.getElementById('auth-switch-foot');
+  if (titleEl) titleEl.textContent = isLogin ? 'Sign in to SkillSwap' : 'Create your account';
+  if (subEl) subEl.textContent = isLogin ? 'Enter your details to continue' : 'Free for college students';
+  if (footEl) {
+    footEl.innerHTML = isLogin
+      ? `Don't have an account? <button type="button" onclick="sat('r')">Sign up</button>`
+      : `Already have an account? <button type="button" onclick="sat('l')">Sign in</button>`;
+  }
 }
 
 function toggleAuthPwd(inputId, btn) {
@@ -2987,7 +2920,7 @@ function applyThemeBackground(name, mode){
     body::before {
       display: none !important;
     }
-    .auth-screen { background: linear-gradient(145deg, ${bg.a}, ${bg.b} 55%, ${bg.c}) !important; }
+    .auth-screen { background: ${mode==='dark' ? '#0c0d10' : '#f5f6f8'} !important; }
     .auth-screen::before { display: none !important; }
     .wa-wallpaper.wp-theme {
       background-color: ${bg.a} !important;
@@ -4491,7 +4424,7 @@ async function doLogin() {
       e.code==='auth/too-many-requests'?'Too many attempts. Please wait a moment and try again.':e.message;
     showAuthMsg(errEl, msg);
   } finally {
-    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="ti ti-login"></i>Sign in'; }
+    if (btn) { btn.disabled = false; btn.textContent = 'Sign in'; }
   }
 }
 
@@ -4532,7 +4465,7 @@ async function doRegister() {
       e.code==='auth/invalid-email'?'Invalid email address.':e.message;
     showAuthMsg(errEl, msg);
   } finally {
-    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="ti ti-user-plus"></i>Create account'; }
+    if (btn) { btn.disabled = false; btn.textContent = 'Create account'; }
   }
 }
 
