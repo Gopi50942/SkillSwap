@@ -1,4 +1,4 @@
-const CACHE = 'skillswap-v2';
+const CACHE = 'skillswap-v3';
 const ASSETS = [
   '/',
   '/index.html',
