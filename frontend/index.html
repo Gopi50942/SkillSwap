@@ -515,19 +515,87 @@ body.light .wa-reply-quote{background:rgba(0,0,0,0.06)}
 .prof-stat-lbl { font-size: 9.5px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: .4px; margin-top: 2px; }
 .profile-action-btns { display: flex; flex-wrap: wrap; gap: 6px; }
 .auth-screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:100;
-  overflow-y:auto;padding:16px;-webkit-overflow-scrolling:touch;
-  background:linear-gradient(135deg,var(--bg-a),var(--bg-b) 50%,var(--bg-c))}
-.auth-screen::before{content:'';position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse 70% 60% at 15% 15%,var(--mesh1),transparent 60%),
-    radial-gradient(ellipse 55% 70% at 85% 80%,var(--mesh2),transparent 60%)}
-.auth-card{background:var(--glass2);backdrop-filter:var(--blur-heavy);-webkit-backdrop-filter:var(--blur-heavy);
-  border:1px solid var(--border2);border-radius:28px;padding:28px;width:390px;max-width:100%;margin:auto;
-  max-height:calc(100vh - 32px);overflow-y:auto;position:relative;box-shadow:var(--shadow2)}
-.auth-card::after{content:'';position:absolute;inset:0;border-radius:28px;
-  background:linear-gradient(135deg,rgba(255,255,255,0.12) 0%,transparent 60%);pointer-events:none}
-.atab-row{display:flex;background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:3px;margin-bottom:16px;gap:2px}
-.atab{flex:1;padding:6px;text-align:center;border-radius:11px;cursor:pointer;font-size:12px;font-weight:500;color:var(--text3);transition:all .2s}
-.atab.active{background:var(--glass3);color:var(--p);box-shadow:var(--shadow);font-weight:600}
+  overflow-y:auto;padding:24px 16px;-webkit-overflow-scrolling:touch;
+  background:linear-gradient(145deg,var(--bg-a),var(--bg-b) 55%,var(--bg-c))}
+.auth-screen::before{content:'';position:absolute;inset:0;pointer-events:none}
+.auth-theme-btn{position:fixed;top:16px;right:16px;z-index:120;display:inline-flex;align-items:center;gap:6px;
+  padding:7px 12px;border-radius:100px;background:var(--glass2);border:1px solid var(--border2);
+  color:var(--text2);font-size:11.5px;font-weight:600;cursor:pointer;font-family:var(--font);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow);transition:all .2s}
+.auth-theme-btn:hover{border-color:var(--p);color:var(--text);transform:translateY(-1px)}
+.auth-shell{display:grid;grid-template-columns:1.05fr 0.95fr;width:920px;max-width:100%;margin:auto;
+  border-radius:28px;overflow:hidden;border:1px solid var(--border2);
+  background:var(--card);box-shadow:0 30px 70px -18px rgba(0,0,0,0.48),var(--glass-specular);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);position:relative;z-index:1}
+body.light .auth-shell{background:rgba(255,255,255,0.88);border-color:rgba(255,255,255,0.95);
+  box-shadow:0 24px 60px -18px rgba(45,65,120,0.22),inset 0 1px 0 #fff}
+.auth-showcase{padding:40px 36px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;
+  background:linear-gradient(155deg,rgba(88,86,214,0.22) 0%,rgba(52,199,89,0.12) 100%);
+  border-right:1px solid var(--border)}
+body.light .auth-showcase{background:linear-gradient(155deg,rgba(88,86,214,0.10) 0%,rgba(52,199,89,0.09) 100%);
+  border-right:1px solid rgba(190,205,230,0.55)}
+.auth-brand-row{display:flex;align-items:center;gap:11px;margin-bottom:28px}
+.auth-brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--p),var(--t2));
+  display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px var(--p3);flex-shrink:0}
+.auth-brand-name{font-size:20px;font-weight:800;letter-spacing:-.4px;color:var(--text)}
+.auth-hero-title{font-size:32px;font-weight:800;line-height:1.15;letter-spacing:-.7px;color:var(--text);margin-bottom:12px}
+.auth-hero-sub{font-size:13.5px;line-height:1.6;color:var(--text2);max-width:340px;margin-bottom:26px}
+.auth-feat-list{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.auth-feat{display:flex;align-items:flex-start;gap:12px;padding:11px 13px;border-radius:14px;
+  background:rgba(255,255,255,0.06);border:1px solid var(--border)}
+body.light .auth-feat{background:rgba(255,255,255,0.72);border-color:rgba(205,218,238,0.65)}
+.auth-feat-ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0}
+.auth-feat-t{font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:1px}
+.auth-feat-d{font-size:11.5px;color:var(--text3);line-height:1.4}
+.auth-trust-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:11px;font-weight:600;color:var(--text3);
+  padding-top:16px;border-top:1px solid var(--border)}
+.auth-trust-dot{width:4px;height:4px;border-radius:50%;background:var(--t)}
+.auth-card{padding:36px 34px;width:100%;max-width:100%;display:flex;flex-direction:column;justify-content:center;position:relative}
+.auth-mobile-brand{display:none;text-align:center;margin-bottom:18px}
+.auth-form-title{font-size:21px;font-weight:800;letter-spacing:-.4px;color:var(--text);margin-bottom:3px}
+.auth-form-sub{font-size:12px;color:var(--text3);margin-bottom:18px}
+.atab-row{display:flex;background:rgba(0,0,0,0.18);border:1px solid var(--border);border-radius:12px;padding:4px;margin-bottom:18px;gap:4px}
+body.light .atab-row{background:rgba(220,230,245,0.65)}
+.atab{flex:1;padding:8px;text-align:center;border-radius:9px;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--text3);transition:all .2s;user-select:none}
+.atab:hover{color:var(--text)}
+.atab.active{background:var(--p);color:#fff;box-shadow:0 4px 12px var(--p3)}
+.auth-field{display:flex;flex-direction:column;gap:5px}
+.auth-inp-wrap{position:relative;display:flex;align-items:center}
+.auth-inp-ic{position:absolute;left:12px;color:var(--text3);font-size:15px;pointer-events:none;z-index:2}
+.auth-inp-wrap .finp{padding-left:37px;padding-right:38px;height:42px;border-radius:12px;font-size:13px}
+.auth-eye-btn{position:absolute;right:8px;width:28px;height:28px;border:none;border-radius:8px;background:transparent;
+  color:var(--text3);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .15s}
+.auth-eye-btn:hover{color:var(--text);background:var(--glass2)}
+.auth-row-meta{display:flex;justify-content:space-between;align-items:center;margin-top:-2px}
+.auth-link{font-size:11.5px;font-weight:600;color:var(--p);cursor:pointer;background:none;border:none;padding:0;font-family:var(--font)}
+.auth-link:hover{text-decoration:underline}
+.auth-submit-btn{width:100%;height:42px;justify-content:center;font-size:13px;font-weight:700;border-radius:12px;
+  background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;box-shadow:0 8px 22px var(--p3)}
+.auth-submit-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.auth-submit-btn:disabled{opacity:.7;cursor:wait;transform:none}
+.auth-divider{display:flex;align-items:center;gap:10px;color:var(--text3);font-size:11px;font-weight:500;margin:2px 0}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border2)}
+.auth-google-btn{width:100%;height:42px;justify-content:center;gap:9px;font-size:12.5px;font-weight:600;border-radius:12px;
+  background:var(--glass2);color:var(--text);border:1px solid var(--border2);transition:all .2s}
+.auth-google-btn:hover{border-color:var(--border3);background:var(--glass3);transform:translateY(-1px)}
+body.light .auth-google-btn{background:#fff;border-color:rgba(190,205,230,0.9)}
+.auth-alert{display:none;align-items:center;gap:8px;padding:9px 12px;border-radius:11px;font-size:11.5px;font-weight:500;
+  background:var(--r3);color:var(--r);border:1px solid rgba(255,59,48,0.28)}
+.auth-alert.ok{background:var(--t3);color:var(--t2);border-color:rgba(52,199,89,0.32)}
+@media (max-width: 860px){
+  .auth-shell{grid-template-columns:1fr;max-width:420px}
+  .auth-showcase{display:none}
+  .auth-mobile-brand{display:block}
+  .auth-form-title,.auth-form-sub{text-align:center}
+  .auth-card{padding:28px 24px}
+}
+@media (max-width: 480px){
+  .auth-screen{padding:14px;align-items:flex-start}
+  .auth-shell{margin-top:42px;border-radius:24px}
+  .auth-card{padding:24px 18px}
+  .auth-theme-btn{top:10px;right:12px;padding:6px 10px;font-size:11px}
+}
 #toast{position:fixed;bottom:18px;right:18px;background:var(--glass3);backdrop-filter:var(--blur-heavy);
   border:1px solid var(--border2);border-radius:14px;padding:10px 14px;font-size:12px;font-weight:500;
   z-index:9999;display:none;align-items:center;gap:7px;box-shadow:var(--shadow2);color:var(--text)}
@@ -848,52 +916,163 @@ body.light .wa-reply-quote{background:rgba(0,0,0,0.06)}
 
 <!-- AUTH -->
 <div id="auth-screen" class="auth-screen">
-  <div class="auth-card">
-    <div style="text-align:center;margin-bottom:20px;position:relative;z-index:1">
-      <div style="width:64px;height:64px;background:linear-gradient(135deg,var(--p),var(--t2));border-radius:20px;
-        display:flex;align-items:center;justify-content:center;margin:0 auto 12px;box-shadow:0 8px 24px var(--p3);transition:transform .3s"
-        onmouseover="this.style.transform='scale(1.06) rotate(10deg)'" onmouseout="this.style.transform='scale(1)'">
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M4 8C4 5.79086 5.79086 4 8 4H16C18.2091 4 20 5.79086 20 8C20 10.2091 18.2091 12 16 12H8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M20 16C20 18.2091 18.2091 20 16 20H8C5.79086 20 4 18.2091 4 16C4 13.7909 5.79086 12 8 12H16" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-          <circle cx="16" cy="4" r="2.4" fill="#fff"/>
-          <circle cx="8" cy="20" r="2.4" fill="#fff"/>
-        </svg>
+  <button type="button" class="auth-theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+    <i class="ti ti-moon" id="auth-theme-icon"></i>
+    <span id="auth-theme-lbl">Dark</span>
+  </button>
+  <div class="auth-shell">
+    <!-- Left showcase panel (desktop) -->
+    <div class="auth-showcase">
+      <div>
+        <div class="auth-brand-row">
+          <div class="auth-brand-mark">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 8C4 5.79086 5.79086 4 8 4H16C18.2091 4 20 5.79086 20 8C20 10.2091 18.2091 12 16 12H8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M20 16C20 18.2091 18.2091 20 16 20H8C5.79086 20 4 18.2091 4 16C4 13.7909 5.79086 12 8 12H16" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="16" cy="4" r="2.4" fill="#fff"/>
+              <circle cx="8" cy="20" r="2.4" fill="#fff"/>
+            </svg>
+          </div>
+          <div class="auth-brand-name">Skill<span class="logo-swap-txt">Swap</span><span class="logo-dot" style="width:6px;height:6px"></span></div>
+        </div>
+        <h1 class="auth-hero-title">Swap skills,<br>not money.</h1>
+        <p class="auth-hero-sub">Learn directly from students across your campus. Teach what you know, collaborate in real time, and earn verified mentor badges.</p>
+        <div class="auth-feat-list">
+          <div class="auth-feat">
+            <div class="auth-feat-ic" style="background:var(--p3);color:var(--p)"><i class="ti ti-arrows-exchange"></i></div>
+            <div>
+              <div class="auth-feat-t">Smart Skill Matching</div>
+              <div class="auth-feat-d">Automatically paired by what you teach &amp; want to learn</div>
+            </div>
+          </div>
+          <div class="auth-feat">
+            <div class="auth-feat-ic" style="background:var(--t3);color:var(--t2)"><i class="ti ti-message-2"></i></div>
+            <div>
+              <div class="auth-feat-t">Real-Time Peer Chat</div>
+              <div class="auth-feat-d">Instant messaging with replies, reactions &amp; read receipts</div>
+            </div>
+          </div>
+          <div class="auth-feat">
+            <div class="auth-feat-ic" style="background:var(--a3);color:var(--a)"><i class="ti ti-award"></i></div>
+            <div>
+              <div class="auth-feat-t">Sessions, Streaks &amp; Badges</div>
+              <div class="auth-feat-d">Schedule Google Meet sessions &amp; climb the leaderboard</div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div style="font-size:24px;font-weight:800;letter-spacing:-.4px;color:var(--text)">Skill<span class="logo-swap-txt">Swap</span><span class="logo-dot" style="width:6px;height:6px"></span></div>
-      <p style="margin-top:4px;font-size:12px;color:var(--text3)">Peer knowledge exchange. No money. Just skills.</p>
+      <div class="auth-trust-row">
+        <span>100% Free for Students</span>
+        <span class="auth-trust-dot"></span>
+        <span>Verified Google Auth</span>
+        <span class="auth-trust-dot"></span>
+        <span>Mobile Ready</span>
+      </div>
     </div>
-    <div style="position:relative;z-index:1">
+
+    <!-- Right form panel -->
+    <div class="auth-card">
+      <div class="auth-mobile-brand">
+        <div class="auth-brand-mark" style="width:52px;height:52px;border-radius:16px;margin:0 auto 10px">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 8C4 5.79086 5.79086 4 8 4H16C18.2091 4 20 5.79086 20 8C20 10.2091 18.2091 12 16 12H8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M20 16C20 18.2091 18.2091 20 16 20H8C5.79086 20 4 18.2091 4 16C4 13.7909 5.79086 12 8 12H16" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="16" cy="4" r="2.4" fill="#fff"/>
+            <circle cx="8" cy="20" r="2.4" fill="#fff"/>
+          </svg>
+        </div>
+        <div style="font-size:22px;font-weight:800;letter-spacing:-.4px;color:var(--text)">Skill<span class="logo-swap-txt">Swap</span><span class="logo-dot" style="width:6px;height:6px"></span></div>
+        <p style="margin-top:3px;font-size:11.5px;color:var(--text3)">Swap skills, not money.</p>
+      </div>
+
+      <div id="auth-form-title" class="auth-form-title">Welcome back</div>
+      <div id="auth-form-sub" class="auth-form-sub">Sign in to continue your skill exchanges</div>
+
       <div class="atab-row">
         <div class="atab active" onclick="sat('l')">Sign in</div>
         <div class="atab" onclick="sat('r')">Create account</div>
       </div>
-      <div id="al">
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <div><div class="fl">Email</div><input id="login-email" class="finp" type="email" placeholder="you@example.com"></div>
-          <div><div class="fl">Password</div><input id="login-password" class="finp" type="password" placeholder="••••••••"></div>
-          <div id="login-error" style="color:#e53e3e;font-size:11px;display:none;margin-top:-4px"></div>
-          <button class="btn btn-p" style="width:100%;justify-content:center;margin-top:4px;padding:10px" onclick="doLogin()">
-            <i class="ti ti-login"></i>Sign in</button>
-          <div style="text-align:center;font-size:11px;color:var(--text3)">— or —</div>
-          <button class="btn btn-o" style="width:100%;justify-content:center" onclick="doGoogleLogin()">
-            <i class="ti ti-brand-google"></i>Continue with Google</button>
+
+      <form id="al" onsubmit="event.preventDefault();doLogin();" style="display:flex;flex-direction:column;gap:12px">
+        <div class="auth-field">
+          <div class="fl" style="margin-bottom:0">Email</div>
+          <div class="auth-inp-wrap">
+            <i class="ti ti-mail auth-inp-ic"></i>
+            <input id="login-email" class="finp" type="email" autocomplete="email" placeholder="you@example.com">
+          </div>
         </div>
-      </div>
-      <div id="ar" style="display:none">
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <div><div class="fl">Full name</div><input id="reg-name" class="finp" placeholder="Your name"></div>
-          <div><div class="fl">College</div><input id="reg-college" class="finp" placeholder="Your college"></div>
-          <div><div class="fl">Email</div><input id="reg-email" class="finp" type="email" placeholder="you@example.com"></div>
-          <div><div class="fl">Password</div><input id="reg-password" class="finp" type="password" placeholder="min 6 chars"></div>
-          <div id="reg-error" style="color:#e53e3e;font-size:11px;display:none;margin-top:-4px"></div>
-          <button class="btn btn-p" style="width:100%;justify-content:center;margin-top:4px;padding:10px" onclick="doRegister()">
-            <i class="ti ti-user-plus"></i>Create account</button>
-          <div style="text-align:center;font-size:11px;color:var(--text3)">— or —</div>
-          <button class="btn btn-o" style="width:100%;justify-content:center" onclick="doGoogleLogin()">
-            <i class="ti ti-brand-google"></i>Continue with Google</button>
+        <div class="auth-field">
+          <div class="auth-row-meta">
+            <div class="fl" style="margin-bottom:0">Password</div>
+            <button type="button" class="auth-link" onclick="doForgotPassword()">Forgot password?</button>
+          </div>
+          <div class="auth-inp-wrap">
+            <i class="ti ti-lock auth-inp-ic"></i>
+            <input id="login-password" class="finp" type="password" autocomplete="current-password" placeholder="••••••••">
+            <button type="button" class="auth-eye-btn" onclick="toggleAuthPwd('login-password',this)" aria-label="Show password"><i class="ti ti-eye"></i></button>
+          </div>
         </div>
-      </div>
+        <div id="login-error" class="auth-alert"></div>
+        <button id="login-submit-btn" type="submit" class="btn auth-submit-btn">
+          <i class="ti ti-login"></i>Sign in
+        </button>
+        <div class="auth-divider">or continue with</div>
+        <button type="button" class="btn auth-google-btn" onclick="doGoogleLogin()">
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+          </svg>
+          Google
+        </button>
+      </form>
+
+      <form id="ar" onsubmit="event.preventDefault();doRegister();" style="display:none;flex-direction:column;gap:11px">
+        <div class="auth-field">
+          <div class="fl" style="margin-bottom:0">Full name</div>
+          <div class="auth-inp-wrap">
+            <i class="ti ti-user auth-inp-ic"></i>
+            <input id="reg-name" class="finp" autocomplete="name" placeholder="Your full name">
+          </div>
+        </div>
+        <div class="auth-field">
+          <div class="fl" style="margin-bottom:0">College</div>
+          <div class="auth-inp-wrap">
+            <i class="ti ti-school auth-inp-ic"></i>
+            <input id="reg-college" class="finp" placeholder="Your college or university">
+          </div>
+        </div>
+        <div class="auth-field">
+          <div class="fl" style="margin-bottom:0">Email</div>
+          <div class="auth-inp-wrap">
+            <i class="ti ti-mail auth-inp-ic"></i>
+            <input id="reg-email" class="finp" type="email" autocomplete="email" placeholder="you@example.com">
+          </div>
+        </div>
+        <div class="auth-field">
+          <div class="fl" style="margin-bottom:0">Password</div>
+          <div class="auth-inp-wrap">
+            <i class="ti ti-lock auth-inp-ic"></i>
+            <input id="reg-password" class="finp" type="password" autocomplete="new-password" placeholder="At least 6 characters">
+            <button type="button" class="auth-eye-btn" onclick="toggleAuthPwd('reg-password',this)" aria-label="Show password"><i class="ti ti-eye"></i></button>
+          </div>
+        </div>
+        <div id="reg-error" class="auth-alert"></div>
+        <button id="reg-submit-btn" type="submit" class="btn auth-submit-btn">
+          <i class="ti ti-user-plus"></i>Create account
+        </button>
+        <div class="auth-divider">or continue with</div>
+        <button type="button" class="btn auth-google-btn" onclick="doGoogleLogin()">
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+          </svg>
+          Google
+        </button>
+      </form>
     </div>
   </div>
 </div>
@@ -1455,6 +1634,10 @@ function toggleTheme() {
   document.getElementById('sw-lbl').textContent = isDark ? 'Dark' : 'Light';
   document.getElementById('sw-sun').style.color = isDark ? 'var(--text4)' : 'var(--a)';
   document.getElementById('sw-moon').style.color = isDark ? 'var(--p2)' : 'var(--text4)';
+  const aIcon = document.getElementById('auth-theme-icon');
+  const aLbl = document.getElementById('auth-theme-lbl');
+  if (aIcon) aIcon.className = 'ti ' + (isDark ? 'ti-moon' : 'ti-sun');
+  if (aLbl) aLbl.textContent = isDark ? 'Dark' : 'Light';
   localStorage.setItem('skillswap-theme', isDark ? 'dark' : 'light');
   const name = localStorage.getItem('skillswap-accent') || 'Purple';
   applyThemeBackground(name, isDark ? 'dark' : 'light');
@@ -1521,9 +1704,29 @@ document.querySelectorAll('.nt').forEach(t=>t.addEventListener('click',()=>goto(
 
 // ── AUTH TABS ────────────────────────────────────────────────
 function sat(t) {
-  document.getElementById('al').style.display = t==='l' ? '' : 'none';
-  document.getElementById('ar').style.display = t==='r' ? '' : 'none';
+  document.getElementById('al').style.display = t==='l' ? 'flex' : 'none';
+  document.getElementById('ar').style.display = t==='r' ? 'flex' : 'none';
   document.querySelectorAll('.atab').forEach((e,i)=>e.classList.toggle('active',(t==='l'?i===0:i===1)));
+  const titleEl = document.getElementById('auth-form-title');
+  const subEl = document.getElementById('auth-form-sub');
+  if (titleEl) titleEl.textContent = t==='l' ? 'Welcome back' : 'Create your account';
+  if (subEl) subEl.textContent = t==='l' ? 'Sign in to continue your skill exchanges' : 'Join SkillSwap free and start learning with peers';
+}
+
+function toggleAuthPwd(inputId, btn) {
+  const inp = document.getElementById(inputId);
+  if (!inp) return;
+  const show = inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  const ic = btn ? btn.querySelector('i') : null;
+  if (ic) ic.className = 'ti ' + (show ? 'ti-eye-off' : 'ti-eye');
+}
+
+function showAuthMsg(el, msg, isOk = false) {
+  if (!el) return;
+  el.className = 'auth-alert' + (isOk ? ' ok' : '');
+  el.innerHTML = `<i class="ti ${isOk ? 'ti-circle-check' : 'ti-alert-circle'}" style="font-size:15px;flex-shrink:0"></i><span>${esc(msg)}</span>`;
+  el.style.display = 'flex';
 }
 
 // ── ENTER APP ────────────────────────────────────────────────
@@ -3230,6 +3433,10 @@ function clearNotifs() {
   if (swLbl) swLbl.textContent = isDarkSaved ? 'Dark' : 'Light';
   if (swSun) swSun.style.color = isDarkSaved ? 'var(--text4)' : 'var(--a)';
   if (swMoon) swMoon.style.color = isDarkSaved ? 'var(--p2)' : 'var(--text4)';
+  const aIcon = document.getElementById('auth-theme-icon');
+  const aLbl = document.getElementById('auth-theme-lbl');
+  if (aIcon) aIcon.className = 'ti ' + (isDarkSaved ? 'ti-moon' : 'ti-sun');
+  if (aLbl) aLbl.textContent = isDarkSaved ? 'Dark' : 'Light';
   const p = localStorage.getItem('skillswap-accent-p');
   const t2 = localStorage.getItem('skillswap-accent-t');
   if(p && t2){
@@ -4272,14 +4479,35 @@ async function doLogin() {
   const email = document.getElementById('login-email').value.trim();
   const password = document.getElementById('login-password').value;
   const errEl = document.getElementById('login-error');
+  const btn = document.getElementById('login-submit-btn');
   errEl.style.display = 'none';
-  if (!email||!password){errEl.textContent='Please enter email and password.';errEl.style.display='block';return;}
+  if (!email||!password){showAuthMsg(errEl,'Please enter email and password.');return;}
+  if (btn) { btn.disabled = true; btn.innerHTML = '<i class="ti ti-loader"></i>Signing in…'; }
   try { await auth.signInWithEmailAndPassword(email, password); }
   catch(e) {
-    errEl.textContent = e.code==='auth/invalid-credential'?'Wrong email or password.':
+    const msg = e.code==='auth/invalid-credential'?'Wrong email or password.':
       e.code==='auth/user-not-found'?'No account with this email.':
-      e.code==='auth/wrong-password'?'Incorrect password.':e.message;
-    errEl.style.display='block';
+      e.code==='auth/wrong-password'?'Incorrect password.':
+      e.code==='auth/too-many-requests'?'Too many attempts. Please wait a moment and try again.':e.message;
+    showAuthMsg(errEl, msg);
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="ti ti-login"></i>Sign in'; }
+  }
+}
+
+async function doForgotPassword() {
+  const email = document.getElementById('login-email').value.trim();
+  const errEl = document.getElementById('login-error');
+  if (!email) {
+    showAuthMsg(errEl, 'Enter your email above first, then click Forgot password.');
+    document.getElementById('login-email').focus();
+    return;
+  }
+  try {
+    await auth.sendPasswordResetEmail(email);
+    showAuthMsg(errEl, 'Password reset email sent! Check your inbox (and spam folder).', true);
+  } catch(e) {
+    showAuthMsg(errEl, e.code==='auth/invalid-email'?'Please enter a valid email address.':e.message);
   }
 }
 
@@ -4289,18 +4517,22 @@ async function doRegister() {
   const email = document.getElementById('reg-email').value.trim();
   const password = document.getElementById('reg-password').value;
   const errEl = document.getElementById('reg-error');
+  const btn = document.getElementById('reg-submit-btn');
   errEl.style.display='none';
-  if (!name||!email||!password){errEl.textContent='Please fill in all fields.';errEl.style.display='block';return;}
-  if (password.length<6){errEl.textContent='Password must be at least 6 characters.';errEl.style.display='block';return;}
+  if (!name||!email||!password){showAuthMsg(errEl,'Please fill in your name, email, and password.');return;}
+  if (password.length<6){showAuthMsg(errEl,'Password must be at least 6 characters.');return;}
+  if (btn) { btn.disabled = true; btn.innerHTML = '<i class="ti ti-loader"></i>Creating account…'; }
   try {
     pendingRegisterCollege = college;
     const cred = await auth.createUserWithEmailAndPassword(email, password);
     await cred.user.updateProfile({displayName: name});
   } catch(e) {
     pendingRegisterCollege = '';
-    errEl.textContent = e.code==='auth/email-already-in-use'?'An account with this email already exists.':
+    const msg = e.code==='auth/email-already-in-use'?'An account with this email already exists.':
       e.code==='auth/invalid-email'?'Invalid email address.':e.message;
-    errEl.style.display='block';
+    showAuthMsg(errEl, msg);
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="ti ti-user-plus"></i>Create account'; }
   }
 }
 
@@ -4314,8 +4546,11 @@ async function doGoogleLogin() {
     await auth.signInWithPopup(provider);
   } catch(e) {
     if (e.code!=='auth/cancelled-popup-request'&&e.code!=='auth/popup-closed-by-user') {
-      const errEl = document.getElementById('login-error')||document.getElementById('reg-error');
-      if (errEl){errEl.textContent=e.message;errEl.style.display='block';}
+      const loginForm = document.getElementById('al');
+      const errEl = loginForm && loginForm.style.display !== 'none'
+        ? document.getElementById('login-error')
+        : document.getElementById('reg-error');
+      showAuthMsg(errEl, e.message);
     }
   } finally { googlePopupOpen = false; }
 }
